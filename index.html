@@ -30,8 +30,12 @@ input{font:inherit;font-size:16px;color:inherit}
 svg.reloj{display:block;width:100%;height:auto;overflow:visible}
 
 /* ---------------- INTRO: reloj desarmado que se arma (2 s) ---------------- */
-#intro{position:fixed;inset:0;z-index:100;background:#0a0908;display:grid;place-items:center;cursor:pointer;overflow:hidden}
-#intro video{display:block;width:min(100vw,calc(100svh*2/3));aspect-ratio:2/3;height:auto;object-fit:cover;background:#0a0908}
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(55% 45% at 50% 48%,#1f1b16 0%,#0a0908 72%);display:grid;place-items:center;cursor:pointer;overflow:hidden;perspective:1400px}
+#intro .escena{position:relative;width:min(58vw,300px,calc(62svh*425/810));aspect-ratio:425/810;transform-style:preserve-3d;will-change:transform}
+#intro .capa{position:absolute;inset:0;width:100%;height:100%;will-change:transform;backface-visibility:hidden}
+#intro .destello{position:absolute;left:50%;top:45.4%;width:79%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(60px);border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+#intro .destello i{position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);transform:translateX(-130%)}
+#intro .sombra{position:absolute;left:8%;right:8%;bottom:-3%;height:8%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);transform:translateZ(-30px)}
 #intro .saltar{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
 
 /* ---------------- cabecera ---------------- */
@@ -169,10 +173,7 @@ body.listo .entra{opacity:1;transform:none;transition:opacity .7s var(--suave),t
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <div id="intro" aria-hidden="true">
-  <video id="introVideo" muted playsinline preload="auto" poster="intro/poster.jpg" disablepictureinpicture>
-    <source src="intro/intro.webm" type="video/webm">
-    <source src="intro/intro.mp4" type="video/mp4">
-  </video>
+  <div class="escena" id="escena"></div>
   <div class="saltar">Toca para entrar</div>
 </div>
 
@@ -252,6 +253,8 @@ const TIENDA = {
            pulsera oyster|jubilee|president
    ===================================================================== */
 const PRODUCTOS = [
+  {id:'daydate-platino', img:'img/daydate-platino.webp', n:'Rolex Day-Date 40', ref:'40 mm · Platino · Esfera azul hielo', estilo:'presidente', sello:'Destacado',
+   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Platino 950', desc:'Platino con bisel estriado, esfera azul hielo con índices baguette, día de la semana completo y brazalete President.'},
   {id:'buceo-negro', img:'img/buceo-negro.webp', n:'Buceo Negro', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'negro', bisel:'buceo', inserto:'#0d0d0d', pulsera:'oyster', fecha:true, sello:'Más pedido',
    precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero 904L', desc:'El reloj de buceo de siempre: bisel giratorio negro, índices luminosos y lupa sobre la fecha. Va con todo.'},
   {id:'buceo-verde', img:'img/buceo-verde.webp', n:'Buceo Verde', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'verde', bisel:'buceo', inserto:'#0f3b24', pulsera:'oyster', fecha:true,
@@ -270,7 +273,7 @@ const PRODUCTOS = [
    precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero', desc:'Liso, limpio y con color: esfera menta, sin fecha y bisel pulido.'}
 ];
 const ESTILOS = [['todos','Todos'],['buceo','Buceo'],['gmt','GMT'],['clasico','Clásicos'],['presidente','Oro'],['crono','Cronógrafos'],['oyster','Oyster']];
-const INTRO_ID = 'clasico-azul';   // reloj que se arma en la intro
+const INTRO_ID = 'daydate-platino';   // reloj que se arma en la intro
 
 /* ===================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -457,23 +460,45 @@ function tic(){
   $$('[data-s]').forEach(g=>g.setAttribute('transform',`rotate(${aS} ${CX} ${CY})`));
 }
 
-/* ---------- INTRO: video renderizado en Blender (reloj desarmado que se arma, 2 s) ---------- */
+/* ---------- INTRO: el reloj de la foto, desarmado en piezas, se arma en 2 s ---------- */
+// piezas recortadas de la foto (blender/piezas_foto.py): [archivo, x%, y%, z px, giro°, orden]
+const PIEZAS = [
+  ['pa3', 0,-34,-60,-10, 0], ['pa2', 0,-24,-40,-6, 1], ['pa1', 0,-14,-20,-3, 2],
+  ['pb1', 0, 14,-20, 3, 2], ['pb2', 0, 24,-40, 6, 1], ['pb3', 0, 34,-60, 10, 0],
+  ['caja', 0, 0, 0, 0, 3], ['esfera', 0, 0, 90, -35, 4], ['bisel', 0, 0, 190, 60, 5]
+];
 function intro(){
-  const el = $('#intro'), v = $('#introVideo');
+  const el = $('#intro');
   if(reduce){ el.remove(); document.body.classList.add('listo'); return Promise.resolve(); }
+  const esc3d = $('#escena');
+  esc3d.innerHTML = '<div class="sombra"></div>' + PIEZAS.map(([f])=>`<img class="capa" data-p="${f}" src="intro/piezas/${f}.webp" alt="" draggable="false">`).join('') + '<div class="destello"><i></i></div>';
+  const imgs = $$('#escena img');
+  const listas = Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
   return new Promise(res=>{
-    let hecho=false;
+    let hecho=false; const t0=performance.now();
     const salir=()=>{ if(hecho) return; hecho=true;
       document.body.classList.add('listo');
       el.animate([{opacity:1},{opacity:0}],{duration:260, easing:'ease-out', fill:'forwards'}).onfinish=()=>{ el.remove(); res(); };
     };
-    // el video dura 2,0 s: el fundido arranca a 1,74 s para terminar justo a los 2 s
-    v.addEventListener('timeupdate', ()=>{ if(v.currentTime >= 1.74) salir(); });
-    v.addEventListener('ended', salir);
-    v.addEventListener('error', salir);
-    const p = v.play(); if(p && p.catch) p.catch(salir);   // sin autoplay (ahorro de batería) → entra directo
-    setTimeout(salir, 4000);                               // red lenta: no dejar a nadie esperando
     el.addEventListener('pointerdown', salir, {once:true});
+    setTimeout(salir, 4000);   // red lenta: nunca esperar más de 4 s
+    listas.then(()=>{
+      if(hecho) return;
+      const T = 2000 - Math.min(600, performance.now()-t0);   // total ≈ 2 s desde que abre
+      const ARMA = T*0.68;
+      esc3d.animate([
+        {transform:'rotateX(56deg) rotateZ(-24deg) scale(.8)'},
+        {transform:'rotateX(0deg) rotateZ(0deg) scale(1)'}
+      ],{duration:ARMA*1.05, easing:'cubic-bezier(.6,0,.2,1)', fill:'both'});
+      PIEZAS.forEach(([f,x,y,z,r,k])=>{
+        $(`#escena [data-p="${f}"]`).animate([
+          {transform:`translate3d(${x}%,${y}%,${z}px) rotate(${r}deg)`},
+          {transform:`translate3d(0,0,${k*0.6}px) rotate(0deg)`}
+        ],{duration:ARMA-k*30, delay:k*30, easing:'cubic-bezier(.7,0,.2,1)', fill:'both'});
+      });
+      $('#escena .destello i').animate([{transform:'translateX(-130%)'},{transform:'translateX(130%)'}],{duration:T*0.22, delay:ARMA, easing:'ease-in-out', fill:'both'});
+      setTimeout(salir, T-260);
+    });
   });
 }
 
