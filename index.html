@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catálogo de relojes</title>
+<meta name="description" content="Catálogo virtual de relojes. Pide por WhatsApp.">
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#0a0908; --fondo2:#13110f; --tinta:#f1ede6; --gris:#9b958b; --linea:rgba(241,237,230,.1);
+  --laton:#c9a96e; --suave:cubic-bezier(.23,1,.32,1); --cajon:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--fondo);color:var(--tinta);font-family:Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+body.bloqueado{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+input{font:inherit;font-size:16px;color:inherit}
+::selection{background:var(--laton);color:#0a0908}
+:focus-visible{outline:2px solid var(--laton);outline-offset:3px;border-radius:12px}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:400}
+.btn,.chip,.redondo,.x,.cant button{transition:transform .16s var(--suave),background .2s,color .2s,border-color .2s}
+.btn:active,.chip:active,.redondo:active,.x:active,.cant button:active{transform:scale(.97)}
+svg.reloj{display:block;width:100%;height:auto;overflow:visible}
+
+/* ---------------- INTRO: reloj desarmado que se arma (2 s) ---------------- */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(60% 50% at 50% 45%,#1d1a16 0%,#0a0908 70%);display:grid;place-items:center;cursor:pointer;perspective:1300px;overflow:hidden}
+#intro .escena{position:relative;width:min(52vw,250px);aspect-ratio:200/320;transform-style:preserve-3d;will-change:transform}
+#intro .capa{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,opacity}
+#intro .capa svg{width:100%;height:100%;display:block;overflow:visible}
+#intro .brillo{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(1px);border-radius:50%;overflow:hidden;pointer-events:none}
+#intro .brillo i{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%)}
+#intro .sombra{position:absolute;left:50%;top:50%;width:70%;height:40%;transform:translate(-50%,-30%) translateZ(-40px);background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(8px)}
+#intro .saltar{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+
+/* ---------------- cabecera ---------------- */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,48px);padding-top:calc(14px + env(safe-area-inset-top));background:linear-gradient(var(--fondo) 60%,rgba(10,9,8,0))}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:40px;height:40px;border-radius:50%;border:1px dashed rgba(201,169,110,.6);display:grid;place-items:center;flex:none;overflow:hidden;color:var(--laton);font-family:'Bodoni Moda',serif;font-size:18px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.marca b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:19px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-carrito{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linea);font-weight:600;font-size:14px}
+.btn-carrito svg{width:18px;height:18px}
+.btn-carrito .n{min-width:20px;height:20px;border-radius:10px;background:var(--laton);color:#0a0908;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.btn-carrito .n:empty{display:none}
+
+/* ---------------- portada ---------------- */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(20px,5vw,80px);padding:clamp(10px,3vw,40px) clamp(16px,6vw,96px) clamp(40px,7vw,100px);max-width:1400px;margin:0 auto}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,7.4vw,108px);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--laton)}
+.hero p{margin-top:22px;max-width:44ch;color:var(--gris);font-size:clamp(15px,1.3vw,18px);line-height:1.6}
+.hero .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px}
+.btn.lleno{background:var(--tinta);color:#0a0908}
+.btn.lleno:hover{background:#fff}
+.btn.borde{border:1px solid rgba(241,237,230,.25)}
+.btn.borde:hover{border-color:var(--tinta)}
+.btn svg{width:20px;height:20px}
+.hero .vitrina{position:relative;justify-self:center;width:min(100%,380px)}
+.hero .vitrina::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(201,169,110,.16),transparent 70%);pointer-events:none}
+.hero .vitrina .pie{position:absolute;left:50%;bottom:-4%;width:70%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent);filter:blur(6px)}
+.hero .vitrina svg{position:relative}
+.dato{display:flex;gap:28px;margin-top:40px;color:var(--gris);font-size:13px}
+.dato b{display:block;color:var(--tinta);font-family:'Bodoni Moda',serif;font-weight:400;font-size:26px}
+
+/* ---------------- catálogo ---------------- */
+.seccion{max-width:1400px;margin:0 auto;padding:0 clamp(16px,6vw,96px) 80px}
+.titulo-sec{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.titulo-sec h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,4vw,52px)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--linea);font-size:14px;font-weight:500;color:var(--gris)}
+.chip:hover{color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);color:#0a0908;border-color:var(--tinta)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(12px,1.6vw,22px)}
+.tarjeta{position:relative;display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(180deg,#171512,#100e0c);border:1px solid var(--linea);padding:18px 18px 16px;cursor:pointer;text-align:left;transition:border-color .25s,transform .25s var(--suave)}
+.tarjeta .foto{position:relative;padding:6px 18% 14px}
+.tarjeta .foto::after{content:"";position:absolute;left:20%;right:20%;bottom:6px;height:16px;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.tarjeta .foto svg,.tarjeta .foto img{position:relative;z-index:1;transition:transform .5s var(--suave)}
+.tarjeta .foto img{width:100%;aspect-ratio:200/320;object-fit:contain}
+.tarjeta .sello{align-self:flex-start;margin-bottom:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--laton);border:1px solid rgba(201,169,110,.4);border-radius:999px;padding:4px 10px}
+.tarjeta h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:22px;line-height:1.15;margin-top:4px}
+.tarjeta .ref{font-size:12px;color:var(--gris);letter-spacing:.06em;margin-top:4px}
+.tarjeta .abajo{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+.tarjeta .precio{font-weight:600;font-size:16px}
+.redondo{width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,237,230,.22);display:grid;place-items:center;flex:none}
+.redondo:hover{background:var(--tinta);color:#0a0908}
+.redondo svg{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){
+  .tarjeta:hover{border-color:rgba(201,169,110,.35)}
+  .tarjeta:hover .foto svg,.tarjeta:hover .foto img{transform:translateY(-6px) scale(1.03)}
+}
+.vacio{padding:40px 0;color:var(--gris)}
+.aviso-ejemplo{margin:0 auto 28px;font-size:13px;color:var(--gris);border:1px dashed rgba(201,169,110,.35);border-radius:14px;padding:12px 16px;max-width:1400px}
+
+/* ---------------- detalle (panel) ---------------- */
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;z-index:50;left:50%;top:50%;width:min(980px,calc(100vw - 32px));max-height:calc(100svh - 40px);overflow:auto;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;background:#12100e;border:1px solid var(--linea);border-radius:28px;transition:transform .42s var(--cajon),opacity .25s;display:grid;grid-template-columns:1fr 1fr}
+.panel.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.panel .izq{position:relative;display:grid;place-items:center;padding:40px 12%;background:radial-gradient(closest-side,rgba(201,169,110,.14),transparent)}
+.panel .izq img{width:100%;aspect-ratio:200/320;object-fit:contain}
+.panel .der{padding:44px 40px 36px;display:flex;flex-direction:column}
+.panel h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.05}
+.panel .ref{color:var(--gris);font-size:13px;letter-spacing:.06em;margin-top:8px}
+.panel .desc{color:#cfc9bf;line-height:1.65;margin-top:18px;font-size:15px}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:16px;overflow:hidden;margin-top:24px}
+.ficha div{background:#12100e;padding:12px 14px;font-size:13px;color:var(--gris)}
+.ficha b{display:block;color:var(--tinta);font-weight:600;font-size:14px;margin-top:2px}
+.panel .precio{font-family:'Bodoni Moda',serif;font-size:32px;margin-top:26px}
+.panel .botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);z-index:2}
+.x svg{width:18px;height:18px}
+
+/* ---------------- carrito (cajón) ---------------- */
+.cajon{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(440px,100vw);background:#12100e;border-left:1px solid var(--linea);transform:translateX(102%);transition:transform .42s var(--cajon);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.cajon.on{transform:none}
+.cajon .cab{display:flex;align-items:center;justify-content:space-between;padding:20px 22px}
+.cajon .cab h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:28px}
+.cajon .cab .x{position:static}
+.items{flex:1;overflow:auto;padding:0 22px}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.item .mini{width:56px}
+.item .mini img{width:100%;aspect-ratio:200/320;object-fit:contain}
+.item b{font-weight:600;font-size:15px;display:block}
+.item small{color:var(--gris);font-size:13px}
+.cant{display:flex;align-items:center;gap:4px}
+.cant button{width:36px;height:36px;border-radius:50%;border:1px solid var(--linea);font-size:18px;line-height:1}
+.cant span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.cajon .pie{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--gris)}
+.total b{color:var(--tinta);font-family:'Bodoni Moda',serif;font-size:28px;font-weight:400}
+.campo{height:50px;border-radius:14px;border:1px solid var(--linea);background:rgba(255,255,255,.03);padding:0 16px;outline:none}
+.campo:focus{border-color:var(--laton)}
+.cajon .btn{width:100%}
+
+footer{border-top:1px solid var(--linea);padding:40px clamp(16px,6vw,96px) calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--gris);font-size:14px}
+footer b{color:var(--tinta);font-family:'Bodoni Moda',serif;font-weight:400;font-size:22px;letter-spacing:.1em;text-transform:uppercase}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:120;background:var(--tinta);color:#0a0908;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .3s var(--suave),opacity .3s;pointer-events:none;white-space:nowrap}
+#toast.on{transform:translate(-50%,0);opacity:1}
+
+/* entrada de la página tras la intro */
+.entra{opacity:0;transform:translateY(14px)}
+body.listo .entra{opacity:1;transform:none;transition:opacity .7s var(--suave),transform .7s var(--suave);transition-delay:calc(var(--d,0)*70ms)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:left;padding-top:0}
+  .hero .vitrina{order:-1;width:min(62vw,280px)}
+  .dato{gap:20px}
+  .panel{top:auto;bottom:0;left:0;width:100%;max-height:92svh;border-radius:26px 26px 0 0;transform:translateY(100%);grid-template-columns:1fr}
+  .panel.on{transform:none}
+  .panel .izq{padding:28px 30% 8px}
+  .panel .der{padding:12px 22px calc(26px + env(safe-area-inset-bottom))}
+  .grilla{grid-template-columns:repeat(2,1fr)}
+  .tarjeta{padding:12px 12px 12px;border-radius:18px}
+  .tarjeta .foto{padding:4px 12% 10px}
+  .tarjeta h3{font-size:17px}
+  .tarjeta .precio{font-size:14px}
+  .redondo{width:40px;height:40px}
+  .marca b{font-size:16px}
+}
+@media (max-width:380px){.grilla{grid-template-columns:1fr 1fr;gap:10px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- gradientes compartidos por todos los relojes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<div id="intro" aria-hidden="true">
+  <div class="escena" id="escena"></div>
+  <div class="saltar">Toca para entrar</div>
+</div>
+
+<header>
+  <a class="marca" href="#" aria-label="Inicio">
+    <span class="logo" id="logo"></span>
+    <b id="nombreCab"></b>
+  </a>
+  <button class="btn-carrito" id="abrirCarrito" aria-label="Abrir pedido">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    Pedido <span class="n num" id="cuenta"></span>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1 class="entra" style="--d:0">El tiempo,<br><em>bien llevado.</em></h1>
+      <p class="entra" style="--d:1" id="heroTexto">Relojes seleccionados uno por uno. Mira el catálogo, arma tu pedido y lo confirmamos por WhatsApp.</p>
+      <div class="acciones entra" style="--d:2">
+        <a class="btn lleno" href="#catalogo">Ver catálogo</a>
+        <button class="btn borde" id="heroWA"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3z"/></svg>Escríbenos</button>
+      </div>
+      <div class="dato entra" style="--d:3"><div><b class="num" id="datoModelos">0</b>modelos</div><div><b>100%</b>revisados</div><div><b>VE</b>envíos</div></div>
+    </div>
+    <div class="vitrina entra" style="--d:1" id="heroReloj"><div class="pie"></div></div>
+  </section>
+
+  <section class="seccion" id="catalogo">
+    <div class="titulo-sec entra" style="--d:4">
+      <h2>Catálogo</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estilo"></div>
+    </div>
+    <div class="grilla" id="grilla"></div>
+  </section>
+</main>
+
+<footer>
+  <div><b id="nombrePie"></b><div style="margin-top:8px">Catálogo virtual · pedidos por WhatsApp</div></div>
+  <div id="pieWA"></div>
+</footer>
+
+<div class="velo" id="velo"></div>
+<article class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo"></article>
+<aside class="cajon" id="cajon" role="dialog" aria-modal="true" aria-label="Tu pedido">
+  <div class="cab"><h3>Tu pedido</h3><button class="x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="pie">
+    <div class="total"><span>Total</span><b class="num" id="total">$0</b></div>
+    <input class="campo" id="nombreCliente" placeholder="Tu nombre" autocomplete="name" maxlength="60">
+    <button class="btn lleno" id="enviar">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN DE LA TIENDA  ← PENDIENTE: nombre, logo y WhatsApp
+   - nombre: aparece en la cabecera, el pie, la esfera de los relojes y el pedido
+   - logo:   ruta de la imagen (ej. 'logo.png'); null = círculo con la inicial
+   - whatsapp: solo números con código de país (ej. '584121234567')
+   ===================================================================== */
+const TIENDA = {
+  nombre: 'Tu Marca',        // PENDIENTE
+  logo: null,                // PENDIENTE
+  whatsapp: '',              // PENDIENTE
+  moneda: '$',
+  ejemplo: true              // true = muestra aviso de "productos de ejemplo"
+};
+
+/* =====================================================================
+   PRODUCTOS (de ejemplo). precio: null = "Consultar".
+   img: si pones una foto (ej. 'img/buzo.webp') se usa en vez del dibujo.
+   Dibujo: estilo buceo|gmt|clasico|presidente|crono|oyster
+           metal acero|oro|bicolor  ·  esfera negro|azul|verde|blanco|champan|menta
+           pulsera oyster|jubilee|president
+   ===================================================================== */
+const PRODUCTOS = [
+  {id:'buceo-negro', n:'Buceo Negro', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'negro', bisel:'buceo', inserto:'#0d0d0d', pulsera:'oyster', fecha:true, sello:'Más pedido',
+   precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero 904L', desc:'El reloj de buceo de siempre: bisel giratorio negro, índices luminosos y lupa sobre la fecha. Va con todo.'},
+  {id:'buceo-verde', n:'Buceo Verde', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'verde', bisel:'buceo', inserto:'#0f3b24', pulsera:'oyster', fecha:true,
+   precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero', desc:'Esfera y bisel verde profundo con brillo solar. Deportivo, pero se nota a distancia.'},
+  {id:'gmt-rojo-azul', n:'GMT Rojo y Azul', ref:'40 mm · Acero', estilo:'gmt', metal:'acero', esfera:'negro', bisel:'gmt', inserto:['#9b1b25','#1d3b7a'], pulsera:'jubilee', fecha:true, sello:'Nuevo',
+   precio:null, mm:40, mov:'Automático · 2 husos', agua:'100 m', mat:'Acero', desc:'Bisel de 24 horas en rojo y azul para llevar dos horas a la vez. Brazalete de cinco eslabones.'},
+  {id:'clasico-azul', n:'Clásico Azul', ref:'41 mm · Acero', estilo:'clasico', metal:'acero', esfera:'azul', bisel:'estriado', pulsera:'jubilee', fecha:true,
+   precio:null, mm:41, mov:'Automático', agua:'100 m', mat:'Acero y oro blanco', desc:'Bisel estriado, esfera azul con rayos de sol y fecha con lupa. Elegante para el día a día.'},
+  {id:'clasico-bicolor', n:'Clásico Bicolor', ref:'36 mm · Acero y oro', estilo:'clasico', metal:'bicolor', esfera:'champan', bisel:'estriado', pulsera:'jubilee', fecha:true,
+   precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero y oro amarillo', desc:'El bicolor de toda la vida: acero con eslabones centrales y bisel en oro, esfera champán.'},
+  {id:'presidente-oro', n:'Presidente Oro', ref:'40 mm · Oro', estilo:'presidente', metal:'oro', esfera:'verde', bisel:'estriado', pulsera:'president', fecha:true, dia:true, sello:'Top',
+   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Oro amarillo', desc:'Todo en oro, con el día de la semana completo arriba y la fecha a las 3. Esfera verde intensa.'},
+  {id:'crono-panda', n:'Cronógrafo Panda', ref:'40 mm · Acero', estilo:'crono', metal:'acero', esfera:'blanco', bisel:'taquimetro', pulsera:'oyster', crono:true,
+   precio:null, mm:40, mov:'Automático · cronógrafo', agua:'100 m', mat:'Acero', desc:'Esfera blanca con contadores negros y bisel taquimétrico. Hecho para medir vueltas.'},
+  {id:'oyster-menta', n:'Oyster Menta', ref:'36 mm · Acero', estilo:'oyster', metal:'acero', esfera:'menta', bisel:'liso', pulsera:'oyster',
+   precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero', desc:'Liso, limpio y con color: esfera menta, sin fecha y bisel pulido.'}
+];
+const ESTILOS = [['todos','Todos'],['buceo','Buceo'],['gmt','GMT'],['clasico','Clásicos'],['presidente','Oro'],['crono','Cronógrafos'],['oyster','Oyster']];
+const INTRO_ID = 'clasico-azul';   // reloj que se arma en la intro
+
+/* ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PROD = Object.fromEntries(PRODUCTOS.map(p=>[p.id,p]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dinero = v => v==null ? 'Consultar' : TIENDA.moneda + Number(v).toLocaleString('es-VE');
+
+/* ---------- gradientes de metal y esferas ---------- */
+const METAL = {
+  acero:['#f6f7f8','#8e959b','#e6e9eb','#61686e'],
+  oro:  ['#fff1c2','#b98a30','#f1d283','#7d5a1c'],
+  blanco:['#ffffff','#b9bec2','#f3f4f5','#8d9399']
+};
+const ESFERA = {
+  negro:['#3a3a3a','#0a0a0a',true], azul:['#4677bd','#0a1f42',true], verde:['#2f8156','#08281a',true],
+  blanco:['#ffffff','#d8d8d4',false], champan:['#f8eac8','#b28f52',false], menta:['#d9f3ea','#82bfab',false]
+};
+(function defs(){
+  let s='';
+  for(const [k,c] of Object.entries(METAL)){
+    s+=`<linearGradient id="m-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".62" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`;
+    s+=`<linearGradient id="m-${k}-r" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".4" stop-color="${c[1]}"/><stop offset=".7" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`;
+    s+=`<linearGradient id="m-${k}-h" x1="0" x2="1"><stop offset="0" stop-color="${c[3]}"/><stop offset=".25" stop-color="${c[2]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset=".75" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`;
+  }
+  for(const [k,c] of Object.entries(ESFERA))
+    s+=`<radialGradient id="d-${k}" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`;
+  s+=`<linearGradient id="vidrio" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".42" stop-color="#fff" stop-opacity=".04"/><stop offset=".43" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>`;
+  $('#defs').innerHTML=s;
+})();
+
+/* ---------- dibujo del reloj por capas (viewBox 0 0 200 320, centro 100,160) ---------- */
+const CX=100, CY=160, R=(a,r)=>[CX+Math.sin(a)*r, CY-Math.cos(a)*r], f=n=>n.toFixed(2);
+function piezas(p, hora){
+  const caja = p.metal==='oro'?'oro':'acero', bisM = p.metal==='acero'?'acero':'oro', centro = p.metal==='acero'?'acero':'oro';
+  const [,,oscura] = ESFERA[p.esfera]; const tinta = oscura?'#f2efe8':'#1a1916';
+  const manoM = p.metal==='oro'?'oro':'blanco';
+  const L = {};
+
+  // pulsera (arriba y abajo)
+  function pulsera(y0,y1,abajo){
+    let s=''; const filas=Math.round((y1-y0)/12);
+    for(let i=0;i<filas;i++){
+      const y=y0+i*12, t=abajo? i/filas : 1-i/filas, hw=26-t*4;
+      if(p.pulsera==='jubilee'){
+        const w=hw*2/5;
+        s+=`<rect x="${f(CX-hw)}" y="${y}" width="${f(w*1.15)}" height="11" rx="2" fill="url(#m-${caja}-h)" stroke="rgba(0,0,0,.22)" stroke-width=".5"/>`;
+        s+=`<rect x="${f(CX+hw-w*1.15)}" y="${y}" width="${f(w*1.15)}" height="11" rx="2" fill="url(#m-${caja}-h)" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`;
+        for(const k of [-1,0,1]) s+=`<rect x="${f(CX+k*w*0.9-w*0.42)}" y="${y+(k?5.5:0)}" width="${f(w*0.84)}" height="5.6" rx="2.6" fill="url(#m-${centro})" stroke="rgba(0,0,0,.3)" stroke-width=".5"/><rect x="${f(CX+k*w*0.9-w*0.42)}" y="${y+(k?0:5.6)}" width="${f(w*0.84)}" height="5.4" rx="2.6" fill="url(#m-${centro}-r)" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>`;
+      } else {
+        const c = hw*(p.pulsera==='president'?0.36:0.34);
+        const rx = p.pulsera==='president'?5:2;
+        s+=`<rect x="${f(CX-hw)}" y="${y}" width="${f(hw-c-0.6)}" height="11" rx="${rx}" fill="url(#m-${caja}-h)" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`;
+        s+=`<rect x="${f(CX+c+0.6)}" y="${y}" width="${f(hw-c-0.6)}" height="11" rx="${rx}" fill="url(#m-${caja}-h)" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`;
+        s+=`<rect x="${f(CX-c)}" y="${y}" width="${f(c*2)}" height="11" rx="${rx}" fill="url(#m-${centro})" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>`;
+      }
+    }
+    if(abajo) s+=`<rect x="${CX-15}" y="${y0+44}" width="30" height="34" rx="4" fill="url(#m-${caja})" stroke="rgba(0,0,0,.4)" stroke-width=".7"/><rect x="${CX-11}" y="${y0+48}" width="22" height="26" rx="3" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".6"/>`;
+    return s;
+  }
+  L.pulseraArriba = pulsera(0,96,false);
+  L.pulseraAbajo  = pulsera(224,320,true);
+
+  // caja con asas
+  L.caja = `<rect x="71" y="84" width="58" height="34" rx="5" fill="url(#m-${caja}-h)"/><rect x="71" y="202" width="58" height="34" rx="5" fill="url(#m-${caja}-h)"/>
+    <path d="M71 89h58M71 231h58" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>
+    <circle cx="${CX}" cy="${CY}" r="66" fill="url(#m-${caja})"/><circle cx="${CX}" cy="${CY}" r="64.5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`;
+  // corona
+  L.corona = `<rect x="162" y="155" width="6" height="10" fill="url(#m-${caja}-r)"/><rect x="166" y="150" width="10" height="20" rx="3" fill="url(#m-${bisM})" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>${[153,156,159,162,165].map(y=>`<line x1="167" y1="${y+.5}" x2="175" y2="${y+.5}" stroke="rgba(0,0,0,.3)" stroke-width=".7"/>`).join('')}
+    ${p.crono?`<rect x="155" y="118" width="9" height="11" rx="2" fill="url(#m-${caja})" stroke="rgba(0,0,0,.4)" stroke-width=".6" transform="rotate(42 159 123)"/><rect x="155" y="191" width="9" height="11" rx="2" fill="url(#m-${caja})" stroke="rgba(0,0,0,.4)" stroke-width=".6" transform="rotate(-42 159 196)"/>`:''}`;
+
+  // bisel
+  let b = `<circle cx="${CX}" cy="${CY}" r="57" fill="none" stroke="url(#m-${bisM})" stroke-width="10"/>`;
+  if(p.bisel==='estriado'){
+    for(let i=0;i<72;i++){ const a=i*5*Math.PI/180, [x1,y1]=R(a,52.5), [x2,y2]=R(a,61.2);
+      b+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${i%2?'rgba(0,0,0,.38)':'rgba(255,255,255,.55)'}" stroke-width="2.1"/>`; }
+  } else if(p.bisel==='buceo' || p.bisel==='gmt' || p.bisel==='taquimetro'){
+    const ins = p.inserto || '#0d0d0d';
+    if(Array.isArray(ins)) b+=`<path d="M${CX-60} ${CY} A60 60 0 0 1 ${CX+60} ${CY} L${CX+52} ${CY} A52 52 0 0 0 ${CX-52} ${CY}Z" fill="${ins[0]}"/><path d="M${CX+60} ${CY} A60 60 0 0 1 ${CX-60} ${CY} L${CX-52} ${CY} A52 52 0 0 0 ${CX+52} ${CY}Z" fill="${ins[1]}"/>`;
+    else b+=`<circle cx="${CX}" cy="${CY}" r="56" fill="none" stroke="${ins}" stroke-width="8"/>`;
+    b+=`<circle cx="${CX}" cy="${CY}" r="56" fill="none" stroke="url(#vidrio)" stroke-width="8"/>`;
+    const tc='#e9dcb8';
+    if(p.bisel==='buceo'){
+      for(let i=1;i<60;i++){ const a=i*6*Math.PI/180;
+        if(i%10===0){ const [x,y]=R(a,56); b+=`<text x="${f(x)}" y="${f(y+2.3)}" text-anchor="middle" font-size="6.6" font-family="Manrope,Arial" font-weight="700" fill="${tc}" transform="rotate(${i*6} ${f(x)} ${f(y)})">${i}</text>`; }
+        else if(i%5===0 || i<15){ const [x1,y1]=R(a,i%5?57.5:55), [x2,y2]=R(a,59.5); b+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${tc}" stroke-width="${i%5?.7:2.2}"/>`; }
+      }
+      b+=`<path d="M${CX} ${CY-53.5} l-5 -6 h10z" fill="${tc}"/><circle cx="${CX}" cy="${CY-57.2}" r="1.6" fill="#a9a9a9"/>`;
+    } else if(p.bisel==='gmt'){
+      for(let i=1;i<24;i++){ const a=i*15*Math.PI/180;
+        if(i%2===0){ const [x,y]=R(a,56); b+=`<text x="${f(x)}" y="${f(y+2.3)}" text-anchor="middle" font-size="6.2" font-family="Manrope,Arial" font-weight="700" fill="${tc}" transform="rotate(${i*15} ${f(x)} ${f(y)})">${i}</text>`; }
+        else { const [x,y]=R(a,56); b+=`<circle cx="${f(x)}" cy="${f(y)}" r="1.1" fill="${tc}"/>`; }
+      }
+      b+=`<path d="M${CX} ${CY-53.5} l-5 -6 h10z" fill="${tc}"/>`;
+    } else {
+      for(let i=0;i<60;i++){ const a=i*6*Math.PI/180, [x1,y1]=R(a,58.2), [x2,y2]=R(a,59.8); b+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#ddd" stroke-width=".5"/>`; }
+      [[0,'TACHYMETRE'],[70,'400'],[120,'200'],[165,'150'],[215,'110'],[260,'90'],[305,'75']].forEach(([g,t])=>{
+        b+=`<text x="${CX}" y="${CY-53.6}" transform="rotate(${g} ${CX} ${CY})" text-anchor="middle" font-size="${t.length>3?4.4:5.4}" letter-spacing="${t.length>3?.6:0}" font-family="Manrope,Arial" font-weight="700" fill="#f2f2f2">${t}</text>`; });
+    }
+  } else {
+    b+=`<circle cx="${CX}" cy="${CY}" r="57" fill="none" stroke="url(#m-${bisM}-r)" stroke-width="9"/>`;
+  }
+  b+=`<circle cx="${CX}" cy="${CY}" r="52" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>`;
+  L.bisel = b;
+
+  // esfera
+  let e = `<circle cx="${CX}" cy="${CY}" r="51.5" fill="url(#d-${p.esfera})"/>`;
+  for(let i=0;i<72;i++){ const a=i*2.5*Math.PI/180, [x1,y1]=R(a,6), [x2,y2]=R(a,51);
+    e+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#fff" stroke-opacity="${oscura?.035:.12}" stroke-width="${i%2?1.6:.6}"/>`; }
+  const marcaTxt = esc((TIENDA.nombre||'').toUpperCase().slice(0,16));
+  e+=`<text x="${CX}" y="${CY-(p.dia?14:22)}" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="6.2" letter-spacing="1.2" fill="${tinta}">${marcaTxt}</text>`;
+  if(!p.crono) e+=`<text x="${CX}" y="${CY+26}" text-anchor="middle" font-family="Manrope,Arial" font-size="3" letter-spacing=".9" font-weight="700" fill="${tinta}" opacity=".85">${p.bisel==='buceo'?'300m · AUTOMATIC':p.bisel==='gmt'?'GMT · AUTOMATIC':'AUTOMATIC'}</text>`;
+  if(p.crono){
+    const sub = oscura?'#e9e6df':'#121212', subT = oscura?'#121212':'#e9e6df';
+    for(const dx of [-22,22,0]){ const x=CX+(dx||0), y=CY+(dx?0:20);
+      if(dx===0) continue;
+      e+=`<circle cx="${x}" cy="${y}" r="11.5" fill="${sub}"/><circle cx="${x}" cy="${y}" r="11.5" fill="none" stroke="${p.metal==='oro'?'#c9a24a':'#bfc3c6'}" stroke-width=".8"/>`;
+      for(let i=0;i<12;i++){ const a=i*30*Math.PI/180; e+=`<line x1="${f(x+Math.sin(a)*8.5)}" y1="${f(y-Math.cos(a)*8.5)}" x2="${f(x+Math.sin(a)*10.6)}" y2="${f(y-Math.cos(a)*10.6)}" stroke="${subT}" stroke-width=".6"/>`; }
+    }
+    e+=`<circle cx="${CX}" cy="${CY+22}" r="11.5" fill="${sub}"/><circle cx="${CX}" cy="${CY+22}" r="11.5" fill="none" stroke="#bfc3c6" stroke-width=".8"/>`;
+    for(let i=0;i<12;i++){ const a=i*30*Math.PI/180; e+=`<line x1="${f(CX+Math.sin(a)*8.5)}" y1="${f(CY+22-Math.cos(a)*8.5)}" x2="${f(CX+Math.sin(a)*10.6)}" y2="${f(CY+22-Math.cos(a)*10.6)}" stroke="${subT}" stroke-width=".6"/>`; }
+    for(const [x,y,g] of [[CX-22,CY,40],[CX+22,CY,200],[CX,CY+22,300]]) e+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-9}" stroke="${subT}" stroke-width="1" transform="rotate(${g} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="1.2" fill="${subT}"/>`;
+  }
+  L.esfera = e;
+
+  // índices
+  let ix='';
+  for(let i=0;i<60;i++){ const a=i*6*Math.PI/180, [x1,y1]=R(a,i%5?48.6:47.6), [x2,y2]=R(a,50.4);
+    ix+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${tinta}" stroke-opacity=".7" stroke-width="${i%5?.45:.9}"/>`; }
+  const deporte = p.bisel==='buceo'||p.bisel==='gmt';
+  for(let h=0;h<12;h++){
+    if(p.fecha && h===3) continue;
+    if(p.dia && h===0) continue;
+    if(p.crono && (h===3||h===6||h===9)) continue;
+    const g=h*30;
+    if(deporte){
+      if(h===0) ix+=`<path d="M${CX-5.2} ${CY-46} h10.4 l-5.2 9z" fill="url(#m-${manoM})"/><path d="M${CX-3.2} ${CY-44.8} h6.4 l-3.2 5.6z" fill="#efeadb"/>`;
+      else if(h%3===0) ix+=`<g transform="rotate(${g} ${CX} ${CY})"><rect x="${CX-3}" y="${CY-46}" width="6" height="11" rx=".8" fill="url(#m-${manoM})"/><rect x="${CX-1.9}" y="${CY-45}" width="3.8" height="9" rx=".5" fill="#efeadb"/></g>`;
+      else { const [x,y]=R(g*Math.PI/180,41.5); ix+=`<circle cx="${f(x)}" cy="${f(y)}" r="4" fill="url(#m-${manoM})"/><circle cx="${f(x)}" cy="${f(y)}" r="3" fill="#efeadb"/>`; }
+    } else {
+      const w = h===0?2.4:2.8;
+      if(h===0) ix+=`<rect x="${CX-4.6}" y="${CY-46}" width="${w}" height="12" rx=".6" fill="url(#m-${manoM})"/><rect x="${CX+2.2}" y="${CY-46}" width="${w}" height="12" rx=".6" fill="url(#m-${manoM})"/>`;
+      else ix+=`<g transform="rotate(${g} ${CX} ${CY})"><rect x="${CX-w/2}" y="${CY-46}" width="${w}" height="12" rx=".6" fill="url(#m-${manoM})" stroke="rgba(0,0,0,.25)" stroke-width=".3"/></g>`;
+    }
+  }
+  L.indices = ix;
+
+  // fecha (y día)
+  const hoy = new Date();
+  let fe='';
+  if(p.fecha){ fe+=`<rect x="${CX+30}" y="${CY-5.5}" width="13" height="11" rx="1" fill="#fbfaf6" stroke="url(#m-${manoM})" stroke-width=".9"/><text x="${CX+36.5}" y="${CY+3.2}" text-anchor="middle" font-family="Manrope,Arial" font-weight="700" font-size="8" fill="#111" class="num">${hoy.getDate()}</text>`; }
+  if(p.dia){ const d=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'][hoy.getDay()]; fe+=`<path d="M${CX-14} ${CY-46} Q${CX} ${CY-48} ${CX+14} ${CY-46} L${CX+12} ${CY-36} Q${CX} ${CY-37.5} ${CX-12} ${CY-36}Z" fill="#fbfaf6" stroke="url(#m-${manoM})" stroke-width=".8"/><text x="${CX}" y="${CY-38.6}" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="6.8" letter-spacing=".4" fill="#111">${d}</text>`; }
+  L.fecha = fe;
+
+  // agujas
+  const t = hora || new Date();
+  const hs=t.getHours()%12, ms=t.getMinutes(), ss=t.getSeconds();
+  const aH=(hs+ms/60)*30, aM=(ms+ss/60)*6, aS=ss*6;
+  const lume='#efeadb';
+  L.horario = `<g data-h transform="rotate(${f(aH)} ${CX} ${CY})">${deporte
+    ? `<path d="M${CX-2.4} ${CY+6} L${CX-2.4} ${CY-20} L${CX+2.4} ${CY-20} L${CX+2.4} ${CY+6}Z" fill="url(#m-${manoM})"/><circle cx="${CX}" cy="${CY-24.5}" r="5.6" fill="url(#m-${manoM})"/><circle cx="${CX}" cy="${CY-24.5}" r="4.2" fill="${lume}"/><path d="M${CX-1.6} ${CY-30} L${CX} ${CY-33.5} L${CX+1.6} ${CY-30}Z" fill="url(#m-${manoM})"/>`
+    : `<path d="M${CX-2.6} ${CY+7} L${CX-2.6} ${CY-26} L${CX} ${CY-30} L${CX+2.6} ${CY-26} L${CX+2.6} ${CY+7}Z" fill="url(#m-${manoM})" stroke="rgba(0,0,0,.3)" stroke-width=".4"/><rect x="${CX-1}" y="${CY-25}" width="2" height="17" fill="${lume}" opacity="${oscura?.9:.0}"/>`}</g>`;
+  L.minutero = `<g data-m transform="rotate(${f(aM)} ${CX} ${CY})"><path d="M${CX-2} ${CY+8} L${CX-2} ${CY-41} L${CX} ${CY-44} L${CX+2} ${CY-41} L${CX+2} ${CY+8}Z" fill="url(#m-${manoM})" stroke="rgba(0,0,0,.3)" stroke-width=".4"/>${deporte||oscura?`<rect x="${CX-.9}" y="${CY-40}" width="1.8" height="30" fill="${lume}"/>`:''}</g>`;
+  const segC = p.bisel==='gmt'?'#c22b33':`url(#m-${manoM})`;
+  L.segundero = `<g data-s transform="rotate(${aS} ${CX} ${CY})"><path d="M${CX-.55} ${CY+14} L${CX-.55} ${CY-46} L${CX+.55} ${CY-46} L${CX+.55} ${CY+14}Z" fill="${segC}"/>${deporte?`<circle cx="${CX}" cy="${CY-33}" r="2.4" fill="${segC}"/><circle cx="${CX}" cy="${CY-33}" r="1.6" fill="${lume}"/>`:''}<circle cx="${CX}" cy="${CY}" r="2.6" fill="url(#m-${manoM})"/></g>`;
+
+  // cristal + lupa sobre la fecha
+  L.cristal = `<circle cx="${CX}" cy="${CY}" r="51.5" fill="url(#vidrio)"/><path d="M${CX-44} ${CY-20} A48 48 0 0 1 ${CX-6} ${CY-48}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>${p.fecha?`<rect x="${CX+27.5}" y="${CY-8.5}" width="18" height="17" rx="4" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/><text x="${CX+36.5}" y="${CY+4.4}" text-anchor="middle" font-family="Manrope,Arial" font-weight="700" font-size="10.5" fill="#111" class="num">${hoy.getDate()}</text>`:''}`;
+  return L;
+}
+const ORDEN = ['pulseraArriba','pulseraAbajo','caja','corona','bisel','esfera','indices','fecha','horario','minutero','segundero','cristal'];
+function relojSVG(p, etiqueta){
+  const L = piezas(p);
+  return `<svg class="reloj" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" ${etiqueta?`role="img" aria-label="${esc(p.n)}"`:'aria-hidden="true"'}>${ORDEN.map(k=>L[k]).join('')}</svg>`;
+}
+const vista = (p, etiqueta) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" decoding="async">` : relojSVG(p, etiqueta);
+
+/* agujas en vivo (todas las de la página) */
+function tic(){
+  const t=new Date(), hs=t.getHours()%12, ms=t.getMinutes(), ss=t.getSeconds();
+  const aH=(hs+ms/60)*30, aM=(ms+ss/60)*6, aS=ss*6;
+  $$('[data-h]').forEach(g=>g.setAttribute('transform',`rotate(${f(aH)} ${CX} ${CY})`));
+  $$('[data-m]').forEach(g=>g.setAttribute('transform',`rotate(${f(aM)} ${CX} ${CY})`));
+  $$('[data-s]').forEach(g=>g.setAttribute('transform',`rotate(${aS} ${CX} ${CY})`));
+}
+
+/* ---------- INTRO: despiece en 3D que se arma en 2 segundos ---------- */
+function intro(){
+  const el = $('#intro');
+  if(reduce){ el.remove(); document.body.classList.add('listo'); return Promise.resolve(); }
+  const p = PROD[INTRO_ID] || PRODUCTOS[0], L = piezas(p);
+  // posición desarmada de cada pieza: [x, y, z, giro]  (unidades en % del reloj y px de profundidad)
+  const D = {
+    pulseraArriba:[0,-58,-40,-8], pulseraAbajo:[0,58,-40,8], caja:[0,0,0,0], corona:[62,0,30,90],
+    bisel:[-8,-4,90,-60], esfera:[6,4,50,25], indices:[-4,6,130,-30], fecha:[30,-6,160,40],
+    horario:[-10,-10,200,-200], minutero:[12,-14,240,160], segundero:[-6,14,280,-300], cristal:[0,-6,340,0]
+  };
+  const esc3d = $('#escena');
+  esc3d.innerHTML = `<div class="sombra"></div>` + ORDEN.map(k=>`<div class="capa" data-k="${k}"><svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">${L[k]}</svg></div>`).join('') + `<div class="brillo"><i></i></div>`;
+  const T = 2000, ARMA = 1350;
+  const curva = 'cubic-bezier(.7,0,.2,1)';
+  esc3d.animate([
+    {transform:'rotateX(58deg) rotateZ(-26deg) scale(.78)'},
+    {transform:'rotateX(0deg) rotateZ(0deg) scale(1)'}
+  ],{duration:ARMA+100, easing:'cubic-bezier(.55,0,.15,1)', fill:'both'});
+  ORDEN.forEach((k,i)=>{
+    const [x,y,z,r]=D[k];
+    $(`#escena [data-k="${k}"]`).animate([
+      {transform:`translate3d(${x}%,${y}%,${z}px) rotate(${r}deg)`, opacity:k==='cristal'?0:1},
+      {transform:`translate3d(0,0,${i*0.8}px) rotate(0deg)`, opacity:1}
+    ],{duration:ARMA-i*25, delay:i*25, easing:curva, fill:'both'});
+  });
+  $('#escena .brillo i').animate([{transform:'translateX(-120%)'},{transform:'translateX(120%)'}],{duration:380, delay:ARMA, easing:'ease-in-out', fill:'both'});
+  return new Promise(res=>{
+    let hecho=false;
+    const salir=()=>{ if(hecho) return; hecho=true;
+      el.animate([{opacity:1},{opacity:0}],{duration:260, easing:'ease-out', fill:'forwards'}).onfinish=()=>{ el.remove(); res(); };
+      document.body.classList.add('listo');
+    };
+    setTimeout(salir, T-260);
+    el.addEventListener('pointerdown', salir, {once:true});
+  });
+}
+
+/* ---------- catálogo ---------- */
+let filtro = 'todos';
+const iconoMas='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';
+const iconoWA=$('#heroWA svg').outerHTML;
+function pintarFiltros(){
+  const usados = new Set(PRODUCTOS.map(p=>p.estilo));
+  $('#filtros').innerHTML = ESTILOS.filter(([k])=>k==='todos'||usados.has(k)).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join('');
+}
+function pintarGrilla(){
+  const lista = PRODUCTOS.filter(p=>filtro==='todos'||p.estilo===filtro);
+  $('#grilla').innerHTML = lista.length ? lista.map((p,i)=>`
+    <div class="tarjeta" role="button" tabindex="0" data-abrir="${p.id}" aria-label="Ver ${esc(p.n)}">
+      <div class="foto">${vista(p)}</div>
+      ${p.sello?`<span class="sello">${esc(p.sello)}</span>`:''}
+      <h3>${esc(p.n)}</h3>
+      <div class="ref">${esc(p.ref||'')}</div>
+      <div class="abajo"><span class="precio num">${dinero(p.precio)}</span><button class="redondo" data-agregar="${p.id}" aria-label="Agregar ${esc(p.n)} al pedido">${iconoMas}</button></div>
+    </div>`).join('') : `<p class="vacio">No hay relojes en esta categoría todavía.</p>`;
+}
+
+/* ---------- detalle ---------- */
+let ultimoFoco=null;
+function abrir(id){
+  const p=PROD[id]; if(!p) return;
+  ultimoFoco=document.activeElement;
+  $('#panel').innerHTML = `
+    <button class="x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="izq">${vista(p,true)}</div>
+    <div class="der">
+      <h2 id="panelTitulo">${esc(p.n)}</h2>
+      <div class="ref">${esc(p.ref||'')}</div>
+      <p class="desc">${esc(p.desc||'')}</p>
+      <div class="ficha">
+        <div>Caja<b>${esc(p.mm)} mm</b></div><div>Movimiento<b>${esc(p.mov||'—')}</b></div>
+        <div>Resistencia<b>${esc(p.agua||'—')}</b></div><div>Material<b>${esc(p.mat||'—')}</b></div>
+      </div>
+      <div class="precio num">${dinero(p.precio)}</div>
+      <div class="botones">
+        <button class="btn lleno" data-agregar="${p.id}">${iconoMas}Agregar al pedido</button>
+        <button class="btn borde" data-preguntar="${p.id}">${iconoWA}Preguntar</button>
+      </div>
+    </div>`;
+  $('#panel').classList.add('on'); $('#velo').classList.add('on'); document.body.classList.add('bloqueado');
+  history.replaceState(null,'','#reloj/'+id);
+  setTimeout(()=>$('#panel .x').focus({preventScroll:true}),50);
+}
+function cerrarTodo(){
+  const habia = $('#panel').classList.contains('on') || $('#cajon').classList.contains('on');
+  $('#panel').classList.remove('on'); $('#cajon').classList.remove('on'); $('#velo').classList.remove('on'); document.body.classList.remove('bloqueado');
+  if(location.hash.startsWith('#reloj/')) history.replaceState(null,'',location.pathname+location.search);
+  if(habia && ultimoFoco) ultimoFoco.focus?.({preventScroll:true});
+}
+
+/* ---------- pedido ---------- */
+const CLAVE='relojes_pedido';
+let carrito = (()=>{ try{ return (JSON.parse(localStorage.getItem(CLAVE))||[]).filter(i=>PROD[i.id] && i.c>0 && i.c<100); }catch{ return []; } })();
+const guardar=()=>{ localStorage.setItem(CLAVE, JSON.stringify(carrito)); pintarCuenta(); };
+function pintarCuenta(){ const n=carrito.reduce((a,i)=>a+i.c,0); $('#cuenta').textContent = n||''; }
+function agregar(id){
+  const it=carrito.find(i=>i.id===id); it? it.c++ : carrito.push({id,c:1}); guardar();
+  toast(`${PROD[id].n} agregado`);
+}
+function totalTexto(){
+  if(carrito.some(i=>PROD[i.id].precio==null)) return carrito.every(i=>PROD[i.id].precio==null) ? 'Por confirmar' : dinero(carrito.reduce((a,i)=>a+(PROD[i.id].precio||0)*i.c,0))+' + consultar';
+  return dinero(carrito.reduce((a,i)=>a+PROD[i.id].precio*i.c,0));
+}
+function pintarCarrito(){
+  $('#items').innerHTML = carrito.length ? carrito.map(i=>{ const p=PROD[i.id]; return `
+    <div class="item"><div class="mini">${vista(p)}</div><div><b>${esc(p.n)}</b><small class="num">${dinero(p.precio)}</small></div>
+      <div class="cant"><button data-menos="${p.id}" aria-label="Quitar uno">−</button><span>${i.c}</span><button data-mas="${p.id}" aria-label="Agregar uno">+</button></div></div>`; }).join('')
+    : `<p class="vacio">Todavía no agregas relojes. Toca el + de cualquier modelo.</p>`;
+  $('#total').textContent = carrito.length ? totalTexto() : TIENDA.moneda+'0';
+}
+function abrirCarrito(){ ultimoFoco=document.activeElement; pintarCarrito(); $('#cajon').classList.add('on'); $('#velo').classList.add('on'); document.body.classList.add('bloqueado'); }
+function wa(texto){
+  const tel = (TIENDA.whatsapp||'').replace(/\D/g,'');
+  if(!tel) toast('Falta configurar el WhatsApp de la tienda');
+  window.open('https://api.whatsapp.com/send?'+(tel?'phone='+tel+'&':'')+'text='+encodeURIComponent(texto),'_blank','noopener');
+}
+function enviar(){
+  if(!carrito.length) return toast('Tu pedido está vacío');
+  const nom = $('#nombreCliente').value.trim();
+  if(!nom){ $('#nombreCliente').focus(); return toast('Escribe tu nombre'); }
+  localStorage.setItem('relojes_nombre', nom);
+  const lineas = carrito.map((i,k)=>{ const p=PROD[i.id]; return `${k+1}. *${p.n}* (${p.ref}) × ${i.c} — ${dinero(p.precio)}`; });
+  wa(`Hola ${TIENDA.nombre}, quiero hacer este pedido:\n\n${lineas.join('\n')}\n\n*Total:* ${totalTexto()}\n*Nombre:* ${nom}`);
+}
+let tT; function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>e.classList.remove('on'),1900); }
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-agregar],[data-abrir],[data-f],[data-cerrar],[data-mas],[data-menos],[data-preguntar]'); if(!t) return;
+  if(t.dataset.agregar){ e.stopPropagation(); agregar(t.dataset.agregar); if($('#cajon').classList.contains('on')) pintarCarrito(); return; }
+  if(t.dataset.f){ filtro=t.dataset.f; pintarFiltros(); pintarGrilla(); return; }
+  if(t.dataset.abrir) return abrir(t.dataset.abrir);
+  if(t.hasAttribute('data-cerrar')) return cerrarTodo();
+  if(t.dataset.mas){ carrito.find(i=>i.id===t.dataset.mas).c++; guardar(); pintarCarrito(); return; }
+  if(t.dataset.menos){ const it=carrito.find(i=>i.id===t.dataset.menos); if(--it.c<=0) carrito=carrito.filter(i=>i!==it); guardar(); pintarCarrito(); return; }
+  if(t.dataset.preguntar){ const p=PROD[t.dataset.preguntar]; wa(`Hola ${TIENDA.nombre}, me interesa el *${p.n}* (${p.ref}). ¿Está disponible?`); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') cerrarTodo();
+  if((e.key==='Enter'||e.key===' ') && e.target.matches('.tarjeta')){ e.preventDefault(); abrir(e.target.dataset.abrir); }
+});
+$('#velo').onclick = cerrarTodo;
+$('#abrirCarrito').onclick = abrirCarrito;
+$('#enviar').onclick = enviar;
+$('#heroWA').onclick = ()=>wa(`Hola ${TIENDA.nombre}, quiero información sobre sus relojes.`);
+
+/* ---------- arranque ---------- */
+(function init(){
+  const nombre = TIENDA.nombre || 'Tu Marca';
+  document.title = nombre + ' · Relojes';
+  $('#nombreCab').textContent = nombre; $('#nombrePie').textContent = nombre;
+  $('#logo').innerHTML = TIENDA.logo ? `<img src="${esc(TIENDA.logo)}" alt="">` : esc(nombre.trim()[0]||'·');
+  const tel=(TIENDA.whatsapp||'').replace(/\D/g,'');
+  $('#pieWA').textContent = tel ? '+'+tel : 'WhatsApp: pendiente';
+  $('#datoModelos').textContent = PRODUCTOS.length;
+  $('#nombreCliente').value = localStorage.getItem('relojes_nombre')||'';
+  $('#heroReloj').insertAdjacentHTML('beforeend', vista(PROD[INTRO_ID]||PRODUCTOS[0], true));
+  if(TIENDA.ejemplo) $('#catalogo').insertAdjacentHTML('afterbegin','<p class="aviso-ejemplo">Productos y datos de ejemplo — se reemplazan con los relojes reales.</p>');
+  pintarFiltros(); pintarGrilla(); pintarCuenta();
+  setInterval(tic, 1000);
+  intro().then(()=>{ const m=location.hash.match(/^#reloj\/(.+)$/); if(m) abrir(m[1]); });
+})();
+</script>
+</body>
+</html>
