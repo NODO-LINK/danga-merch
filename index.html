@@ -30,13 +30,8 @@ input{font:inherit;font-size:16px;color:inherit}
 svg.reloj{display:block;width:100%;height:auto;overflow:visible}
 
 /* ---------------- INTRO: reloj desarmado que se arma (2 s) ---------------- */
-#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(60% 50% at 50% 45%,#1d1a16 0%,#0a0908 70%);display:grid;place-items:center;cursor:pointer;perspective:1300px;overflow:hidden}
-#intro .escena{position:relative;width:min(52vw,250px);aspect-ratio:200/320;transform-style:preserve-3d;will-change:transform}
-#intro .capa{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,opacity}
-#intro .capa svg{width:100%;height:100%;display:block;overflow:visible}
-#intro .brillo{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(1px);border-radius:50%;overflow:hidden;pointer-events:none}
-#intro .brillo i{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%)}
-#intro .sombra{position:absolute;left:50%;top:50%;width:70%;height:40%;transform:translate(-50%,-30%) translateZ(-40px);background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(8px)}
+#intro{position:fixed;inset:0;z-index:100;background:#0a0908;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+#intro video{display:block;width:min(100vw,calc(100svh*2/3));aspect-ratio:2/3;height:auto;object-fit:cover;background:#0a0908}
 #intro .saltar{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
 
 /* ---------------- cabecera ---------------- */
@@ -65,7 +60,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 .hero .vitrina{position:relative;justify-self:center;width:min(100%,380px)}
 .hero .vitrina::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(201,169,110,.16),transparent 70%);pointer-events:none}
 .hero .vitrina .pie{position:absolute;left:50%;bottom:-4%;width:70%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent);filter:blur(6px)}
-.hero .vitrina svg{position:relative}
+.hero .vitrina svg,.hero .vitrina img{position:relative;display:block;width:100%;height:auto}
 .dato{display:flex;gap:28px;margin-top:40px;color:var(--gris);font-size:13px}
 .dato b{display:block;color:var(--tinta);font-family:'Bodoni Moda',serif;font-weight:400;font-size:26px}
 
@@ -82,7 +77,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 .tarjeta .foto{position:relative;padding:6px 18% 14px}
 .tarjeta .foto::after{content:"";position:absolute;left:20%;right:20%;bottom:6px;height:16px;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
 .tarjeta .foto svg,.tarjeta .foto img{position:relative;z-index:1;transition:transform .5s var(--suave)}
-.tarjeta .foto img{width:100%;aspect-ratio:200/320;object-fit:contain}
+.tarjeta .foto img{width:100%;height:auto;aspect-ratio:200/320;object-fit:contain}
 .tarjeta .sello{align-self:flex-start;margin-bottom:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--laton);border:1px solid rgba(201,169,110,.4);border-radius:999px;padding:4px 10px}
 .tarjeta h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:22px;line-height:1.15;margin-top:4px}
 .tarjeta .ref{font-size:12px;color:var(--gris);letter-spacing:.06em;margin-top:4px}
@@ -104,7 +99,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 .panel{position:fixed;z-index:50;left:50%;top:50%;width:min(980px,calc(100vw - 32px));max-height:calc(100svh - 40px);overflow:auto;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;background:#12100e;border:1px solid var(--linea);border-radius:28px;transition:transform .42s var(--cajon),opacity .25s;display:grid;grid-template-columns:1fr 1fr}
 .panel.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
 .panel .izq{position:relative;display:grid;place-items:center;padding:40px 12%;background:radial-gradient(closest-side,rgba(201,169,110,.14),transparent)}
-.panel .izq img{width:100%;aspect-ratio:200/320;object-fit:contain}
+.panel .izq img{width:100%;height:auto;aspect-ratio:200/320;object-fit:contain}
 .panel .der{padding:44px 40px 36px;display:flex;flex-direction:column}
 .panel h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.05}
 .panel .ref{color:var(--gris);font-size:13px;letter-spacing:.06em;margin-top:8px}
@@ -126,7 +121,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 .items{flex:1;overflow:auto;padding:0 22px}
 .item{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
 .item .mini{width:56px}
-.item .mini img{width:100%;aspect-ratio:200/320;object-fit:contain}
+.item .mini img{width:100%;height:auto;aspect-ratio:200/320;object-fit:contain}
 .item b{font-weight:600;font-size:15px;display:block}
 .item small{color:var(--gris);font-size:13px}
 .cant{display:flex;align-items:center;gap:4px}
@@ -174,7 +169,10 @@ body.listo .entra{opacity:1;transform:none;transition:opacity .7s var(--suave),t
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <div id="intro" aria-hidden="true">
-  <div class="escena" id="escena"></div>
+  <video id="introVideo" muted playsinline preload="auto" poster="intro/poster.jpg" disablepictureinpicture>
+    <source src="intro/intro.webm" type="video/webm">
+    <source src="intro/intro.mp4" type="video/mp4">
+  </video>
   <div class="saltar">Toca para entrar</div>
 </div>
 
@@ -248,26 +246,27 @@ const TIENDA = {
 /* =====================================================================
    PRODUCTOS (de ejemplo). precio: null = "Consultar".
    img: si pones una foto (ej. 'img/buzo.webp') se usa en vez del dibujo.
-   Dibujo: estilo buceo|gmt|clasico|presidente|crono|oyster
+   Las fotos img/*.webp salen de Blender: blender/reloj.py + blender/render_todo.sh
+   Dibujo (respaldo sin foto): estilo buceo|gmt|clasico|presidente|crono|oyster
            metal acero|oro|bicolor  ·  esfera negro|azul|verde|blanco|champan|menta
            pulsera oyster|jubilee|president
    ===================================================================== */
 const PRODUCTOS = [
-  {id:'buceo-negro', n:'Buceo Negro', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'negro', bisel:'buceo', inserto:'#0d0d0d', pulsera:'oyster', fecha:true, sello:'Más pedido',
+  {id:'buceo-negro', img:'img/buceo-negro.webp', n:'Buceo Negro', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'negro', bisel:'buceo', inserto:'#0d0d0d', pulsera:'oyster', fecha:true, sello:'Más pedido',
    precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero 904L', desc:'El reloj de buceo de siempre: bisel giratorio negro, índices luminosos y lupa sobre la fecha. Va con todo.'},
-  {id:'buceo-verde', n:'Buceo Verde', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'verde', bisel:'buceo', inserto:'#0f3b24', pulsera:'oyster', fecha:true,
+  {id:'buceo-verde', img:'img/buceo-verde.webp', n:'Buceo Verde', ref:'41 mm · Acero', estilo:'buceo', metal:'acero', esfera:'verde', bisel:'buceo', inserto:'#0f3b24', pulsera:'oyster', fecha:true,
    precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero', desc:'Esfera y bisel verde profundo con brillo solar. Deportivo, pero se nota a distancia.'},
-  {id:'gmt-rojo-azul', n:'GMT Rojo y Azul', ref:'40 mm · Acero', estilo:'gmt', metal:'acero', esfera:'negro', bisel:'gmt', inserto:['#9b1b25','#1d3b7a'], pulsera:'jubilee', fecha:true, sello:'Nuevo',
+  {id:'gmt-rojo-azul', img:'img/gmt-rojo-azul.webp', n:'GMT Rojo y Azul', ref:'40 mm · Acero', estilo:'gmt', metal:'acero', esfera:'negro', bisel:'gmt', inserto:['#9b1b25','#1d3b7a'], pulsera:'jubilee', fecha:true, sello:'Nuevo',
    precio:null, mm:40, mov:'Automático · 2 husos', agua:'100 m', mat:'Acero', desc:'Bisel de 24 horas en rojo y azul para llevar dos horas a la vez. Brazalete de cinco eslabones.'},
-  {id:'clasico-azul', n:'Clásico Azul', ref:'41 mm · Acero', estilo:'clasico', metal:'acero', esfera:'azul', bisel:'estriado', pulsera:'jubilee', fecha:true,
+  {id:'clasico-azul', img:'img/clasico-azul.webp', n:'Clásico Azul', ref:'41 mm · Acero', estilo:'clasico', metal:'acero', esfera:'azul', bisel:'estriado', pulsera:'jubilee', fecha:true,
    precio:null, mm:41, mov:'Automático', agua:'100 m', mat:'Acero y oro blanco', desc:'Bisel estriado, esfera azul con rayos de sol y fecha con lupa. Elegante para el día a día.'},
-  {id:'clasico-bicolor', n:'Clásico Bicolor', ref:'36 mm · Acero y oro', estilo:'clasico', metal:'bicolor', esfera:'champan', bisel:'estriado', pulsera:'jubilee', fecha:true,
+  {id:'clasico-bicolor', img:'img/clasico-bicolor.webp', n:'Clásico Bicolor', ref:'36 mm · Acero y oro', estilo:'clasico', metal:'bicolor', esfera:'champan', bisel:'estriado', pulsera:'jubilee', fecha:true,
    precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero y oro amarillo', desc:'El bicolor de toda la vida: acero con eslabones centrales y bisel en oro, esfera champán.'},
-  {id:'presidente-oro', n:'Presidente Oro', ref:'40 mm · Oro', estilo:'presidente', metal:'oro', esfera:'verde', bisel:'estriado', pulsera:'president', fecha:true, dia:true, sello:'Top',
+  {id:'presidente-oro', img:'img/presidente-oro.webp', n:'Presidente Oro', ref:'40 mm · Oro', estilo:'presidente', metal:'oro', esfera:'verde', bisel:'estriado', pulsera:'president', fecha:true, dia:true, sello:'Top',
    precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Oro amarillo', desc:'Todo en oro, con el día de la semana completo arriba y la fecha a las 3. Esfera verde intensa.'},
-  {id:'crono-panda', n:'Cronógrafo Panda', ref:'40 mm · Acero', estilo:'crono', metal:'acero', esfera:'blanco', bisel:'taquimetro', pulsera:'oyster', crono:true,
+  {id:'crono-panda', img:'img/crono-panda.webp', n:'Cronógrafo Panda', ref:'40 mm · Acero', estilo:'crono', metal:'acero', esfera:'blanco', bisel:'taquimetro', pulsera:'oyster', crono:true,
    precio:null, mm:40, mov:'Automático · cronógrafo', agua:'100 m', mat:'Acero', desc:'Esfera blanca con contadores negros y bisel taquimétrico. Hecho para medir vueltas.'},
-  {id:'oyster-menta', n:'Oyster Menta', ref:'36 mm · Acero', estilo:'oyster', metal:'acero', esfera:'menta', bisel:'liso', pulsera:'oyster',
+  {id:'oyster-menta', img:'img/oyster-menta.webp', n:'Oyster Menta', ref:'36 mm · Acero', estilo:'oyster', metal:'acero', esfera:'menta', bisel:'liso', pulsera:'oyster',
    precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero', desc:'Liso, limpio y con color: esfera menta, sin fecha y bisel pulido.'}
 ];
 const ESTILOS = [['todos','Todos'],['buceo','Buceo'],['gmt','GMT'],['clasico','Clásicos'],['presidente','Oro'],['crono','Cronógrafos'],['oyster','Oyster']];
@@ -447,7 +446,7 @@ function relojSVG(p, etiqueta){
   const L = piezas(p);
   return `<svg class="reloj" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" ${etiqueta?`role="img" aria-label="${esc(p.n)}"`:'aria-hidden="true"'}>${ORDEN.map(k=>L[k]).join('')}</svg>`;
 }
-const vista = (p, etiqueta) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" decoding="async">` : relojSVG(p, etiqueta);
+const vista = (p, etiqueta, ya) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" ${ya?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="800" height="1280">` : relojSVG(p, etiqueta);
 
 /* agujas en vivo (todas las de la página) */
 function tic(){
@@ -458,40 +457,22 @@ function tic(){
   $$('[data-s]').forEach(g=>g.setAttribute('transform',`rotate(${aS} ${CX} ${CY})`));
 }
 
-/* ---------- INTRO: despiece en 3D que se arma en 2 segundos ---------- */
+/* ---------- INTRO: video renderizado en Blender (reloj desarmado que se arma, 2 s) ---------- */
 function intro(){
-  const el = $('#intro');
+  const el = $('#intro'), v = $('#introVideo');
   if(reduce){ el.remove(); document.body.classList.add('listo'); return Promise.resolve(); }
-  const p = PROD[INTRO_ID] || PRODUCTOS[0], L = piezas(p);
-  // posición desarmada de cada pieza: [x, y, z, giro]  (unidades en % del reloj y px de profundidad)
-  const D = {
-    pulseraArriba:[0,-58,-40,-8], pulseraAbajo:[0,58,-40,8], caja:[0,0,0,0], corona:[62,0,30,90],
-    bisel:[-8,-4,90,-60], esfera:[6,4,50,25], indices:[-4,6,130,-30], fecha:[30,-6,160,40],
-    horario:[-10,-10,200,-200], minutero:[12,-14,240,160], segundero:[-6,14,280,-300], cristal:[0,-6,340,0]
-  };
-  const esc3d = $('#escena');
-  esc3d.innerHTML = `<div class="sombra"></div>` + ORDEN.map(k=>`<div class="capa" data-k="${k}"><svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">${L[k]}</svg></div>`).join('') + `<div class="brillo"><i></i></div>`;
-  const T = 2000, ARMA = 1350;
-  const curva = 'cubic-bezier(.7,0,.2,1)';
-  esc3d.animate([
-    {transform:'rotateX(58deg) rotateZ(-26deg) scale(.78)'},
-    {transform:'rotateX(0deg) rotateZ(0deg) scale(1)'}
-  ],{duration:ARMA+100, easing:'cubic-bezier(.55,0,.15,1)', fill:'both'});
-  ORDEN.forEach((k,i)=>{
-    const [x,y,z,r]=D[k];
-    $(`#escena [data-k="${k}"]`).animate([
-      {transform:`translate3d(${x}%,${y}%,${z}px) rotate(${r}deg)`, opacity:k==='cristal'?0:1},
-      {transform:`translate3d(0,0,${i*0.8}px) rotate(0deg)`, opacity:1}
-    ],{duration:ARMA-i*25, delay:i*25, easing:curva, fill:'both'});
-  });
-  $('#escena .brillo i').animate([{transform:'translateX(-120%)'},{transform:'translateX(120%)'}],{duration:380, delay:ARMA, easing:'ease-in-out', fill:'both'});
   return new Promise(res=>{
     let hecho=false;
     const salir=()=>{ if(hecho) return; hecho=true;
-      el.animate([{opacity:1},{opacity:0}],{duration:260, easing:'ease-out', fill:'forwards'}).onfinish=()=>{ el.remove(); res(); };
       document.body.classList.add('listo');
+      el.animate([{opacity:1},{opacity:0}],{duration:260, easing:'ease-out', fill:'forwards'}).onfinish=()=>{ el.remove(); res(); };
     };
-    setTimeout(salir, T-260);
+    // el video dura 2,0 s: el fundido arranca a 1,74 s para terminar justo a los 2 s
+    v.addEventListener('timeupdate', ()=>{ if(v.currentTime >= 1.74) salir(); });
+    v.addEventListener('ended', salir);
+    v.addEventListener('error', salir);
+    const p = v.play(); if(p && p.catch) p.catch(salir);   // sin autoplay (ahorro de batería) → entra directo
+    setTimeout(salir, 4000);                               // red lenta: no dejar a nadie esperando
     el.addEventListener('pointerdown', salir, {once:true});
   });
 }
@@ -615,7 +596,7 @@ $('#heroWA').onclick = ()=>wa(`Hola ${TIENDA.nombre}, quiero información sobre 
   $('#pieWA').textContent = tel ? '+'+tel : 'WhatsApp: pendiente';
   $('#datoModelos').textContent = PRODUCTOS.length;
   $('#nombreCliente').value = localStorage.getItem('relojes_nombre')||'';
-  $('#heroReloj').insertAdjacentHTML('beforeend', vista(PROD[INTRO_ID]||PRODUCTOS[0], true));
+  $('#heroReloj').insertAdjacentHTML('beforeend', vista(PROD[INTRO_ID]||PRODUCTOS[0], true, true));
   if(TIENDA.ejemplo) $('#catalogo').insertAdjacentHTML('afterbegin','<p class="aviso-ejemplo">Productos y datos de ejemplo — se reemplazan con los relojes reales.</p>');
   pintarFiltros(); pintarGrilla(); pintarCuenta();
   setInterval(tic, 1000);
