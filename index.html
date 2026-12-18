@@ -44,12 +44,16 @@ input{font:inherit;font-size:16px;color:inherit;caret-color:var(--lila)}
   .btn.blanco:hover{--c:#fff}
 }
 /* liquid morph: el fondo es líquido (filtro gooey); el texto queda fuera del filtro y se ve nítido */
-.btn .goo{position:absolute;inset:-16px;filter:url(#goo);z-index:-1;pointer-events:none}
-.btn .goo i{position:absolute;background:var(--c);transition:background-color 220ms ease}
-.btn .goo .base{inset:16px;border-radius:999px;transform-origin:50% 50%}
-.btn .goo .gota{left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;transform:scale(0)}
-.btn .txt{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
-.btn.presiona .goo .base{animation:gelatina 520ms cubic-bezier(.2,.9,.3,1.2)}
+.liq .goo{position:absolute;inset:-16px;filter:url(#goo);z-index:-1;pointer-events:none}
+.liq .goo i{position:absolute;background:var(--c);transition:background-color 220ms ease}
+.liq .goo .base{inset:16px;border-radius:999px;transform-origin:50% 50%}
+.liq .goo .gota{left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;transform:scale(0)}
+.liq .txt{display:inline-flex;align-items:center;gap:inherit;pointer-events:none}
+.liq{position:relative;isolation:isolate}
+.liq:not(.btn):not(.chip){--c:#211a2e;border-color:transparent!important;background:none!important}
+@media (hover:hover) and (pointer:fine){.liq.icono:hover,.liq.flecha:not(:disabled):hover,.cant .liq:hover{--c:var(--morado)}}
+.tarjeta .liq.icono{--c:#2a2140}
+.liq.presiona .goo .base{animation:gelatina 520ms cubic-bezier(.2,.9,.3,1.2)}
 @keyframes gelatina{0%{transform:scale(1,1)}22%{transform:scale(1.06,.84)}48%{transform:scale(.97,1.07)}72%{transform:scale(1.015,.98)}100%{transform:scale(1,1)}}
 .icono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--linea2)}
 .icono svg{width:18px;height:18px}
@@ -76,7 +80,7 @@ header.solido{border-bottom-color:var(--linea)}
 /* la luz morada: la región donde vive el color */
 .escenario::before{content:"";position:absolute;left:50%;top:50%;width:min(110vw,980px);aspect-ratio:1.5;transform:translate(-50%,-46%);background:radial-gradient(closest-side,rgba(124,58,237,.42),rgba(124,58,237,.12) 55%,transparent 75%);z-index:-1;pointer-events:none}
 /* nombre gigante del modelo, detrás del reloj */
-.fondo-nombre{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(84px,19vw,300px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;color:rgba(245,243,250,.075);z-index:-1;pointer-events:none;transition:opacity 260ms var(--ease-out),filter 260ms var(--ease-out),transform 260ms var(--ease-out)}
+.fondo-nombre{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%) translateX(var(--parx,0px));text-align:center;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(84px,19vw,300px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;color:rgba(245,243,250,.075);z-index:-1;pointer-events:none;transition:opacity 260ms var(--ease-out),filter 260ms var(--ease-out),transform 260ms var(--ease-out)}
 .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pista::-webkit-scrollbar{display:none}
 .diapo{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding-top:8px}
@@ -260,6 +264,64 @@ html:not(.listo) .vitrina .info-vitrina{opacity:0;transform:translateY(10px)}
 .tarjeta .levita{--alto:-7px;--giro:-.4deg}
 .ficha .levita{--alto:-10px}
 
+/* ============ shaders ============ */
+.gl{display:block;pointer-events:none}
+#glFondo{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.escenario .gl{position:absolute;left:50%;top:50%;width:min(120vw,1100px);aspect-ratio:1.5;transform:translate(-50%,-46%);z-index:-2;opacity:0;transition:opacity 1200ms ease}
+.vitrina.shader .escenario::before{opacity:0}
+.vitrina.shader .escenario .gl{opacity:1}
+.cierre{position:relative;overflow:hidden;isolation:isolate}
+.cierre .gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;border-radius:inherit}
+.cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,9,16,.62) 0%,rgba(11,9,16,.35) 45%,rgba(11,9,16,.05) 80%);pointer-events:none}
+.cierre h3{color:#fff;text-shadow:0 2px 24px rgba(11,9,16,.45)}
+.cierre p{color:#e6dcff}
+.pista{transform:translateY(var(--pary,0px))}
+
+/* ============ filtros: una píldora líquida viaja al filtro elegido ============ */
+.filtros{position:relative}
+.filtros .chip{position:relative;z-index:1;transition:transform 160ms var(--ease-out),color 260ms ease,border-color 260ms ease}
+.filtros .chip[aria-pressed="true"]{background:transparent;border-color:transparent}
+.lamina{position:absolute;left:0;top:0;height:100%;pointer-events:none;filter:url(#goo)}
+.lamina i{position:absolute;top:2px;height:40px;left:0;border-radius:999px;background:var(--blanco);transform:translateX(var(--x,0px));width:var(--w,0px)}
+.lamina .ind{transition:transform 420ms cubic-bezier(.32,.72,0,1),width 420ms cubic-bezier(.32,.72,0,1)}
+.lamina .cola{transition:transform 700ms cubic-bezier(.32,.72,0,1) 40ms,width 700ms cubic-bezier(.32,.72,0,1) 40ms}
+.lamina.sin i{transition:none}
+
+/* ============ filtrar: las tarjetas se reacomodan (View Transitions) ============ */
+html.vtf::view-transition-old(root){display:none}
+html.vtf::view-transition-new(root){animation:none}
+::view-transition-group(.tarjeta){animation-duration:560ms;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-new(.tarjeta):only-child{animation:vt-entra 600ms cubic-bezier(.23,1,.32,1) 90ms both}
+::view-transition-old(.tarjeta):only-child{animation:vt-sale 240ms ease-in both}
+::view-transition-group(cabecera){z-index:9}
+html.vtf header{view-transition-name:cabecera}
+@keyframes vt-entra{from{opacity:0;transform:translateY(28px) scale(.9);filter:blur(8px)}}
+@keyframes vt-sale{to{opacity:0;transform:scale(.88);filter:blur(6px)}}
+.tarjeta.entra{animation:vt-entra 600ms var(--ease-out) calc(var(--k,0)*55ms) both}
+
+/* ============ aparición al hacer scroll ============ */
+.rev{opacity:0}
+.rev.ve{animation:sube 900ms var(--ease-out) var(--rd,0ms) both}
+@keyframes sube{from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+/* ============ tarjetas: inclinación 3D + brillo que sigue al cursor ============ */
+.tarjeta .foto{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 600ms var(--ease-out)}
+.tarjeta .foto::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 300ms ease;
+  background:radial-gradient(260px circle at var(--sx,50%) var(--sy,30%),rgba(185,160,255,.22),transparent 60%);mix-blend-mode:screen}
+.tarjeta .foto::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;opacity:0;transition:opacity 300ms ease;
+  background:radial-gradient(220px circle at var(--sx,50%) var(--sy,30%),rgba(185,160,255,.9),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (hover:hover) and (pointer:fine){.tarjeta:hover .foto::after,.tarjeta:hover .foto::before{opacity:1}}
+
+/* ============ cabecera que se esconde al bajar · barra de progreso ============ */
+header{transition:border-color 200ms ease,transform 420ms var(--ease-cajon)}
+header.oculto{transform:translateY(-100%)}
+.progreso{position:fixed;left:0;top:0;height:2px;width:100%;z-index:31;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--morado),var(--lila));pointer-events:none}
+
+/* ============ el reloj vuela al pedido ============ */
+.vuela{position:fixed;z-index:95;pointer-events:none;object-fit:contain;filter:drop-shadow(0 14px 30px rgba(124,58,237,.55))}
+#cuenta.salta{animation:salta 520ms cubic-bezier(.2,.9,.3,1.4)}
+@keyframes salta{30%{transform:scale(1.7)}60%{transform:scale(.9)}}
+#cuenta{display:inline-block}
 /* ============ elemento compartido (View Transitions) ============ */
 html.vt .hoja,html.vt .velo{transition:none!important}
 ::view-transition-group(*){animation-duration:460ms;animation-timing-function:cubic-bezier(.32,.72,0,1)}
@@ -273,7 +335,10 @@ html.vt .hoja,html.vt .velo{transition:none!important}
   .flota,.sombra{animation:none}
   .kt .l{transform:none!important;opacity:1!important;filter:none!important}
   .vitrina h1 em.mask,.cab-sec h2.kt.ve .l,.pasos .n{animation:none!important}
-  .btn.presiona .goo .base{animation:none}
+  .rev{opacity:1}.rev.ve,.tarjeta.entra{animation:none}
+  .tarjeta .foto{transform:none}
+  .pista{transform:none}
+  .liq.presiona .goo .base{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-property:opacity,background-color,border-color,color!important;transition-duration:180ms!important}
   html:not(.listo) .vitrina .escenario,html:not(.listo) .vitrina h1,html:not(.listo) .vitrina .info-vitrina{transform:none;filter:none}
@@ -290,6 +355,8 @@ html.vt .hoja,html.vt .velo{transition:none!important}
   </filter>
 </svg>
 
+<canvas class="gl" id="glFondo" aria-hidden="true"></canvas>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
 <header id="cabecera">
   <a class="marca" href="#" aria-label="Inicio"><span class="logo" id="logo"></span><b id="nombreCab"></b></a>
   <nav class="nav" aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#como">Cómo comprar</a></nav>
@@ -446,7 +513,7 @@ $('#pista').addEventListener('scroll', ()=>{ cancelAnimationFrame(rafV); rafV=re
 }); }, {passive:true});
 $('#ant').onclick = ()=>irA(Math.max(0,vi-1));
 $('#sig').onclick = ()=>irA(Math.min(DEST.length-1,vi+1));
-$('#vAgregar').onclick = ()=>agregar(DEST[vi].id);
+$('#vAgregar').onclick = ()=>agregar(DEST[vi].id, true);
 $('#vVer').onclick = ()=>abrir(DEST[vi].id, $$('#pista .diapo')[vi]?.querySelector('img'));
 $('#pista').addEventListener('keydown', e=>{ if(e.key==='ArrowRight'){e.preventDefault();$('#sig').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('#ant').click();} });
 
@@ -454,9 +521,10 @@ $('#pista').addEventListener('keydown', e=>{ if(e.key==='ArrowRight'){e.preventD
 let filtro = 'todos';
 function pintarFiltros(){
   const usados = new Set(PRODUCTOS.map(p=>p.estilo));
-  $('#filtros').innerHTML = ESTILOS.filter(([k])=>k==='todos'||usados.has(k)).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join('');
+  $('#filtros').innerHTML = ESTILOS.filter(([k])=>k==='todos'||usados.has(k)).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join('') + '<span class="lamina sin" aria-hidden="true"><i class="cola"></i><i class="ind"></i></span>';
+  requestAnimationFrame(()=>moverIndicador(true));
 }
-function pintarGrilla(){
+function pintarGrilla(filtrando){
   const lista = PRODUCTOS.filter(p=>filtro==='todos'||p.estilo===filtro);
   $('#grilla').innerHTML = lista.length ? lista.map(p=>`
     <article class="tarjeta" data-abrir="${p.id}" tabindex="0" aria-label="${esc(p.n)}, ${dinero(p.precio)}">
@@ -545,7 +613,7 @@ function pintarFicha(p){
 const CLAVE='relojes_pedido';
 let pedido = (()=>{ try{ return (JSON.parse(localStorage.getItem(CLAVE))||[]).filter(i=>PROD[i.id] && i.c>0 && i.c<100); }catch{ return []; } })();
 function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(pedido)); const n=pedido.reduce((a,i)=>a+i.c,0); $('#cuenta').textContent = n||''; }
-function agregar(id){ const it=pedido.find(i=>i.id===id); it? it.c++ : pedido.push({id,c:1}); guardar(); if(abierta===$('#cajon')) pintarPedido(); toast(`${PROD[id].n} agregado`); }
+function agregar(id, origen){ volar(origen===true ? $$('#pista .diapo img')[vi] : fotoDe(origen)); const it=pedido.find(i=>i.id===id); it? it.c++ : pedido.push({id,c:1}); guardar(); if(abierta===$('#cajon')) pintarPedido(); toast(`${PROD[id].n} agregado`); }
 function totalTexto(){
   const sin = pedido.filter(i=>PROD[i.id].precio==null).length;
   const suma = pedido.reduce((a,i)=>a+(PROD[i.id].precio||0)*i.c,0);
@@ -577,8 +645,8 @@ let tT; function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add
 /* ---------- eventos ---------- */
 document.addEventListener('click', e=>{
   const t=e.target.closest('[data-agregar],[data-abrir],[data-f],[data-cerrar],[data-mas],[data-menos],[data-preguntar]'); if(!t) return;
-  if(t.dataset.agregar){ e.stopPropagation(); return agregar(t.dataset.agregar); }
-  if(t.dataset.f){ filtro=t.dataset.f; pintarFiltros(); pintarGrilla(); return; }
+  if(t.dataset.agregar){ e.stopPropagation(); return agregar(t.dataset.agregar, t); }
+  if(t.dataset.f){ if(t.dataset.f===filtro) return; filtro=t.dataset.f; $$('#filtros .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.f===filtro)); moverIndicador(); return filtrar(); }
   if(t.dataset.abrir) return abrir(t.dataset.abrir, t.querySelector('img'));
   if(t.hasAttribute('data-cerrar')) return cerrarHoja();
   if(t.dataset.mas){ pedido.find(i=>i.id===t.dataset.mas).c++; guardar(); return pintarPedido(); }
@@ -605,7 +673,7 @@ const cab=$('#cabecera'); addEventListener('scroll', ()=>cab.classList.toggle('s
 /* ---------- botones líquidos ---------- */
 const FINO = matchMedia('(hover:hover) and (pointer:fine)').matches;
 function liquificar(raiz=document){
-  raiz.querySelectorAll('.btn:not(.liq)').forEach(b=>{
+  raiz.querySelectorAll(':is(.btn,.icono,.flecha,.cant button):not(.liq)').forEach(b=>{
     b.classList.add('liq');
     const txt = document.createElement('span'); txt.className = 'txt';
     while(b.firstChild) txt.appendChild(b.firstChild);
@@ -742,6 +810,163 @@ function pesoCursor(el){
   addEventListener('scroll', ()=>{ ls=[]; }, {passive:true});
 }
 
+/* ============ shaders WebGL ============ */
+const GL_V = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const GL_COMUN = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+const vec3 NEG=vec3(.043,.035,.063),MOR=vec3(.486,.227,.929),LIL=vec3(.725,.627,1.);
+`;
+const SH = {
+  // humo morado que fluye, sigue al cursor y se desplaza con el scroll
+  fondo: GL_COMUN + `void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
+    p.y+=s*.35;float T=t*.045;
+    vec2 q=vec2(fbm(p*1.3+T),fbm(p*1.3-T+5.2));
+    float f=fbm(p*1.1+2.2*q+vec2(T*2.,-T));
+    vec3 c=NEG+MOR*pow(f,3.2)*.5+LIL*pow(q.y,7.)*.10;
+    vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float d=length((gl_FragCoord.xy-.5*r)/r.y-mm);
+    c+=MOR*.16*exp(-d*d*5.);
+    c*=1.-.45*length(uv-.5);
+    c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.018;
+    gl_FragColor=vec4(c,1.);}`,
+  // rayos de luz que giran detrás del reloj, con un anillo líquido
+  luz: GL_COMUN + `void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p.y+=.03;
+    float a=atan(p.y,p.x),d=length(p);
+    float rays=pow(.5+.5*sin(a*9.+t*.35+sin(a*3.-t*.2)*1.6),3.)*.6+pow(.5+.5*sin(a*15.-t*.55),7.)*.4;
+    float core=exp(-d*d*7.),glow=exp(-d*3.);
+    float ring=exp(-pow((d-.34-.018*sin(a*5.+t*.9)-.01*sin(a*11.-t*1.3))*26.,2.));
+    vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float md=length(p-mm);
+    vec3 c=MOR*(core*.95+glow*rays*.55)+LIL*ring*.32+LIL*core*.12+MOR*.25*exp(-md*md*14.);
+    c*=smoothstep(.98,.18,d);
+    gl_FragColor=vec4(c,min(1.,max(c.r,max(c.g,c.b))));}`,
+  // metal líquido iridiscente para la tarjeta final
+  liquido: GL_COMUN + `void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;float T=t*.22;
+    p+=(m-.5)*.6;
+    for(int i=1;i<6;i++){float fi=float(i);p+=vec2(.55/fi*sin(fi*p.y+T+.3*fi),.55/fi*cos(fi*p.x+T*1.2+.5*fi));}
+    float v=.5+.5*sin(p.x+p.y);
+    vec3 col=mix(vec3(.08,.045,.15),MOR,smoothstep(.15,.85,v));
+    col=mix(col,vec3(.95,.92,1.),pow(smoothstep(.8,1.,v),4.)*.35);
+    col=mix(col,LIL*.6,pow(1.-abs(v-.5)*2.,8.)*.25);
+    gl_FragColor=vec4(col*.85,1.);}`
+};
+const raton = {x:innerWidth/2, y:innerHeight*.4};
+addEventListener('pointermove', e=>{ raton.x=e.clientX; raton.y=e.clientY; }, {passive:true});
+function shader(cv, frag, escala, alfa){
+  if(!cv) return false;
+  const gl = cv.getContext('webgl', {alpha:!!alfa, premultipliedAlpha:true, antialias:false, powerPreference:'low-power'});
+  if(!gl) return false;
+  const comp = (tipo, src)=>{ const sh=gl.createShader(tipo); gl.shaderSource(sh,src); gl.compileShader(sh); if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){ console.warn(gl.getShaderInfoLog(sh)); return null; } return sh; };
+  const vs=comp(gl.VERTEX_SHADER,GL_V), fs=comp(gl.FRAGMENT_SHADER,frag); if(!vs||!fs) return false;
+  const pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const ap=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+  const U={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),m:gl.getUniformLocation(pr,'m'),s:gl.getUniformLocation(pr,'s')};
+  const k = Math.min(devicePixelRatio||1, 2) * escala;
+  const medir=()=>{ const w=Math.max(1,Math.round(cv.clientWidth*k)), hh=Math.max(1,Math.round(cv.clientHeight*k)); if(cv.width!==w||cv.height!==hh){ cv.width=w; cv.height=hh; gl.viewport(0,0,w,hh); } };
+  let visible=true, corriendo=false, mx=.5, my=.5; const t0=performance.now() - Math.random()*20000;
+  const dibujar=ahora=>{
+    medir(); const b=cv.getBoundingClientRect();
+    const tx=(raton.x-b.left)/Math.max(1,b.width), ty=1-(raton.y-b.top)/Math.max(1,b.height);
+    mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+    gl.uniform2f(U.r,cv.width,cv.height); gl.uniform1f(U.t,(ahora-t0)/1000); gl.uniform2f(U.m,mx,my);
+    gl.uniform1f(U.s, scrollY/Math.max(1,innerHeight));
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+  const bucle=ahora=>{ if(!visible||document.hidden){ corriendo=false; return; } dibujar(ahora); requestAnimationFrame(bucle); };
+  const arrancar=()=>{ if(reduce){ dibujar(performance.now()); return; } if(!corriendo&&visible&&!document.hidden){ corriendo=true; requestAnimationFrame(bucle); } };
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ visible=es[0].isIntersecting; arrancar(); }).observe(cv);
+  document.addEventListener('visibilitychange', arrancar);
+  addEventListener('resize', ()=>{ if(reduce) dibujar(performance.now()); });
+  arrancar();
+  return true;
+}
+function encenderShaders(){
+  const movil = innerWidth < 720;
+  shader($('#glFondo'), SH.fondo, movil ? .35 : .5);
+  const luz = document.createElement('canvas'); luz.className='gl'; luz.setAttribute('aria-hidden','true');
+  $('.escenario').prepend(luz);
+  if(shader(luz, SH.luz, movil ? .5 : .6, true)) $('.vitrina').classList.add('shader');
+  const liq = document.createElement('canvas'); liq.className='gl'; liq.setAttribute('aria-hidden','true');
+  $('.cierre').prepend(liq); shader(liq, SH.liquido, .5, true);
+}
+
+/* ============ filtros: píldora líquida ============ */
+function moverIndicador(sin){
+  const f=$('#filtros'), a=f.querySelector('.chip[aria-pressed="true"]'), lam=f.querySelector('.lamina'); if(!a||!lam) return;
+  lam.style.width = f.scrollWidth+'px';
+  lam.classList.toggle('sin', !!sin || reduce);
+  lam.querySelectorAll('i').forEach(i=>{ i.style.setProperty('--x', a.offsetLeft+'px'); i.style.setProperty('--w', a.offsetWidth+'px'); i.style.top = a.offsetTop+'px'; i.style.height = a.offsetHeight+'px'; });
+  if(!sin) a.scrollIntoView({block:'nearest', inline:'nearest', behavior: reduce?'auto':'smooth'});
+}
+function filtrar(){
+  const g=$('#grilla');
+  const nombrar=()=>g.querySelectorAll('.tarjeta').forEach(c=>{ c.style.viewTransitionName='c-'+c.dataset.abrir; c.style.viewTransitionClass='tarjeta'; });
+  if(document.startViewTransition && !reduce && CSS.supports('view-transition-class','a')){
+    nombrar(); document.documentElement.classList.add('vtf');
+    const tr=document.startViewTransition(()=>{ pintarGrilla(true); nombrar(); });
+    tr.finished.finally(()=>{ document.documentElement.classList.remove('vtf'); g.querySelectorAll('.tarjeta').forEach(c=>{ c.style.viewTransitionName=''; c.style.viewTransitionClass=''; }); });
+  } else {
+    pintarGrilla(true);
+    if(!reduce) g.querySelectorAll('.tarjeta').forEach((c,k)=>{ c.style.setProperty('--k',k); c.classList.add('entra'); });
+  }
+}
+document.addEventListener('animationend', e=>{ if(e.animationName==='vt-entra') e.target.classList.remove('entra'); if(e.animationName==='sube'){ e.target.classList.remove('rev','ve'); e.target.style.removeProperty('--rd'); } });
+
+/* ============ aparición al hacer scroll ============ */
+const vigiaRev = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('ve'); vigiaRev.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'}) : null;
+function revelar(els, paso=80, cada=99){
+  if(!vigiaRev) return;
+  [...els].forEach((el,k)=>{ if(el.getBoundingClientRect().top < innerHeight*.92 && scrollY===0 && el.closest('.vitrina')) return; el.classList.add('rev'); el.style.setProperty('--rd', ((k%cada)*paso)+'ms'); vigiaRev.observe(el); });
+}
+
+/* ============ tarjetas: inclinación 3D ============ */
+if(FINO && !reduce){
+  document.addEventListener('pointermove', e=>{
+    const f=e.target.closest?.('.tarjeta .foto');
+    if(f!==pointerFoto.ult && pointerFoto.ult){ pointerFoto.ult.style.removeProperty('--rx'); pointerFoto.ult.style.removeProperty('--ry'); }
+    pointerFoto.ult=f; if(!f) return;
+    const r=f.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    f.style.setProperty('--ry', ((x-.5)*10).toFixed(2)+'deg'); f.style.setProperty('--rx', ((.5-y)*8).toFixed(2)+'deg');
+    f.style.setProperty('--sx', (x*100).toFixed(1)+'%'); f.style.setProperty('--sy', (y*100).toFixed(1)+'%');
+  }, {passive:true});
+}
+function pointerFoto(){} pointerFoto.ult=null;
+
+/* ============ scroll: progreso, cabecera, parallax ============ */
+let ultY=scrollY, rafS=0;
+addEventListener('scroll', ()=>{ cancelAnimationFrame(rafS); rafS=requestAnimationFrame(()=>{
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  $('#progreso').style.setProperty('--p', max>0 ? (y/max).toFixed(4) : 0);
+  if(!document.body.classList.contains('bloqueado')) cab.classList.toggle('oculto', y>ultY && y>320);
+  ultY=y;
+  if(!reduce && y<innerHeight*1.2){ $('#fondoNombre').style.setProperty('--parx', (-y*.35).toFixed(1)+'px'); $('#pista').style.setProperty('--pary', (y*.18).toFixed(1)+'px'); }
+}); }, {passive:true});
+
+/* ============ el reloj vuela al pedido ============ */
+function volar(img){
+  const dest=$('#abrirPedido'); if(!img||!dest||reduce) return Promise.resolve();
+  if(cab.classList.contains('oculto')) cab.classList.remove('oculto');
+  const a=img.getBoundingClientRect(), b=dest.getBoundingClientRect(); if(!a.width) return Promise.resolve();
+  const c=img.cloneNode(); c.className='vuela'; c.removeAttribute('style'); c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+  document.body.appendChild(c);
+  const dx=b.left+b.width/2-(a.left+a.width/2), dy=b.top+b.height/2-(a.top+a.height/2);
+  const an=c.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1},
+    {transform:`translate(${dx*.45}px,${dy*.45-120}px) scale(.55) rotate(-12deg)`, opacity:1, offset:.45},
+    {transform:`translate(${dx}px,${dy}px) scale(.06) rotate(-30deg)`, opacity:.2}
+  ], {duration:760, easing:'cubic-bezier(.5,0,.35,1)'});
+  return an.finished.then(()=>{ c.remove(); const n=$('#cuenta'); n.classList.remove('salta'); void n.offsetWidth; n.classList.add('salta'); }, ()=>c.remove());
+}
+function fotoDe(origen){
+  if(!origen) return null;
+  return origen.closest('.tarjeta')?.querySelector('.foto img') || origen.closest('.ficha')?.querySelector('img') || null;
+}
+
+/* los botones que se pintan después (ficha, pedido, tarjetas) también son líquidos */
+new MutationObserver(()=>{ if(!liquificar.pend){ liquificar.pend=true; queueMicrotask(()=>{ liquificar.pend=false; liquificar(); }); } }).observe(document.body,{childList:true,subtree:true});
+
 /* ---------- arranque ---------- */
 (function init(){
   const nombre = TIENDA.nombre || 'Tu Marca';
@@ -761,8 +986,15 @@ function pesoCursor(el){
     [...$$('.cab-sec h2'), $('.cierre h3')].forEach(h=>{ partir(h); vigiaTxt ? vigiaTxt.observe(h) : h.classList.add('ve'); });
     partir($('#vNombre'), true); partir($('#fondoNombre'));
   }
-  mascarar($('.vitrina h1 em')); mascarar($('#fondoNombre')); fotoCierre(); mascarar($('.cierre h3')); $$('.pasos .n').forEach(mascarar);
+  mascarar($('.vitrina h1 em')); mascarar($('#fondoNombre')); $$('.pasos .n').forEach(mascarar);
   pesoCursor($('.vitrina h1'));
+  encenderShaders();
+  const cols = ()=>Math.max(1, getComputedStyle($('#grilla')).gridTemplateColumns.split(' ').length);
+  revelar($$('.cab-sec p, #filtros, .aviso:not([hidden])'), 90);
+  revelar($$('#grilla .tarjeta'), 90, cols());
+  revelar($$('.pasos li'), 120); revelar([$('.cierre')]); revelar($$('footer > *'), 80);
+  addEventListener('resize', ()=>moverIndicador(true));
+  document.fonts && document.fonts.ready.then(()=>moverIndicador(true));
   // la portada entra cuando la primera foto está lista (sin saltos)
   const primera = $('#pista img');
   const listo = ()=>requestAnimationFrame(()=>{ document.documentElement.classList.add('listo'); ['.vitrina h1','#vNombre','#fondoNombre'].forEach(q=>$(q).classList.add('ve')); });
