@@ -6,6 +6,7 @@
 <title>Catálogo de relojes</title>
 <meta name="description" content="Catálogo virtual de relojes. Arma tu pedido y confírmalo por WhatsApp.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
@@ -63,7 +64,8 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px
 header.solido{border-bottom-color:var(--linea)}
 .marca{display:flex;align-items:center;gap:12px;min-width:0;margin-right:auto}
 .logo{width:38px;height:38px;border-radius:50%;border:1px dashed rgba(255,255,255,.55);display:grid;place-items:center;flex:none;overflow:hidden;color:var(--lila);font-family:'Bodoni Moda',serif;font-size:17px}
-.logo img{width:100%;height:100%;object-fit:cover}
+.logo img{width:100%;height:100%;object-fit:contain}
+.logo.img{border:0;border-radius:0;width:40px;height:40px}
 .marca b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:18px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:430px){.marca b{font-size:15px;letter-spacing:.08em}}
 @media (max-width:380px){.marca b{font-size:14px;letter-spacing:.06em}}
@@ -72,6 +74,7 @@ header.solido{border-bottom-color:var(--linea)}
 @media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--blanco)}}
 .btn-pedido{height:44px;padding:0 16px;font-size:14px}
 .btn-pedido .n{min-width:20px;height:20px;border-radius:10px;background:var(--blanco);color:#0a0a0a;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.btn-pedido .n:empty{display:none}
 .btn-pedido .n:empty{display:none}
 
 /* ============ vitrina (portada) ============ */
@@ -436,7 +439,7 @@ html.vt .hoja,html.vt .velo{transition:none!important}
    ===================================================================== */
 const TIENDA = {
   nombre: 'Danga Merch',
-  logo: null,                // PENDIENTE (ej. 'logo.png')
+  logo: 'logo.svg',
   whatsapp: '',              // PENDIENTE (ej. '584121234567')
   moneda: '$',
   ejemplo: false             // true = aviso "modelos de ejemplo"
@@ -968,6 +971,7 @@ new MutationObserver(()=>{ if(!liquificar.pend){ liquificar.pend=true; queueMicr
   const nombre = TIENDA.nombre || 'Tu Marca';
   document.title = nombre + ' · Relojes';
   $('#nombreCab').textContent = nombre; $('#nombrePie').textContent = nombre;
+  $('#logo').classList.toggle('img', !!TIENDA.logo);
   $('#logo').innerHTML = TIENDA.logo ? `<img src="${esc(TIENDA.logo)}" alt="">` : esc(nombre.trim()[0]||'·');
   $('#pieWA').textContent = tel() ? '+'+tel() : 'WhatsApp: pendiente';
   $('#vAgregar').innerHTML = I.mas+'Agregar al pedido';
