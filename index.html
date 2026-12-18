@@ -84,6 +84,17 @@ header.solido{border-bottom-color:var(--linea)}
 .escenario{position:relative;margin-top:clamp(4px,1vw,12px)}
 /* la luz morada: la región donde vive el color */
 .escenario::before{content:"";position:absolute;left:50%;top:50%;width:min(110vw,980px);aspect-ratio:1.5;transform:translate(-50%,-46%);background:radial-gradient(closest-side,rgba(255,255,255,0.19),rgba(255,255,255,0.05) 55%,transparent 75%);z-index:-1;pointer-events:none}
+/* logo grande de fondo, detrás del reloj: acero que gira muy despacio */
+.logo-fondo{position:absolute;left:50%;top:50%;width:min(96vw,720px);aspect-ratio:1460/1440;z-index:-1;pointer-events:none;
+  transform:translate(-50%,-50%) translateY(var(--pary,0px)) rotate(var(--lr,0deg));
+  -webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat;
+  background:linear-gradient(150deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.2) 45%,rgba(255,255,255,.1) 60%,rgba(255,255,255,.4) 100%);
+  animation:logo-gira 90s linear infinite}
+@property --lr{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes logo-gira{to{--lr:360deg}}
+html:not(.listo) .logo-fondo{opacity:0}
+.logo-fondo{transition:opacity 1200ms var(--ease-out)}
+.fondo-nombre.mask{opacity:.45}
 /* nombre gigante del modelo, detrás del reloj */
 .fondo-nombre{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%) translateX(var(--parx,0px));text-align:center;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(84px,19vw,300px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;color:rgba(255,255,255,.075);z-index:-1;pointer-events:none;transition:opacity 260ms var(--ease-out),filter 260ms var(--ease-out),transform 260ms var(--ease-out)}
 .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -339,6 +350,7 @@ html.vt .hoja,html.vt .velo{transition:none!important}
 @media (prefers-reduced-motion:reduce){
   .flota,.sombra{animation:none}
   .kt .l{transform:none!important;opacity:1!important;filter:none!important}
+  .logo-fondo{animation:none}
   .vitrina h1 em.mask,.cab-sec h2.kt.ve .l,.pasos .n{animation:none!important}
   .rev{opacity:1}.rev.ve,.tarjeta.entra{animation:none}
   .tarjeta .foto{transform:none}
@@ -373,8 +385,9 @@ html.vt .hoja,html.vt .velo{transition:none!important}
 
 <main>
   <section class="vitrina" aria-label="Destacados">
-    <h1>El tiempo, <em>bien llevado.</em></h1>
+    <h1 class="sr">Danga Merch · Relojes</h1>
     <div class="escenario">
+      <div class="logo-fondo" aria-hidden="true"></div>
       <div class="fondo-nombre" id="fondoNombre" aria-hidden="true"></div>
       <div class="pista" id="pista" tabindex="-1"></div>
     </div>
@@ -837,7 +850,7 @@ const SH = {
     float ring=exp(-pow((d-.34-.018*sin(a*5.+t*.9)-.01*sin(a*11.-t*1.3))*26.,2.));
     vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float md=length(p-mm);
     vec3 c=MOR*(core*.95+glow*rays*.55)+LIL*ring*.32+LIL*core*.12+MOR*.25*exp(-md*md*14.);
-    c*=smoothstep(.98,.18,d);
+    c*=smoothstep(.98,.18,d)*.5;
     gl_FragColor=vec4(c,min(1.,max(c.r,max(c.g,c.b))));}`,
   // metal líquido iridiscente para la tarjeta final
   liquido: GL_COMUN + `void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;float T=t*.22;
@@ -982,12 +995,10 @@ new MutationObserver(()=>{ if(!liquificar.pend){ liquificar.pend=true; queueMicr
   pintarVitrina(); pintarFiltros(); pintarGrilla(); guardar();
   liquificar();
   if(!reduce){
-    partir($('.vitrina h1'));
     [...$$('.cab-sec h2'), $('.cierre h3')].forEach(h=>{ partir(h); vigiaTxt ? vigiaTxt.observe(h) : h.classList.add('ve'); });
     partir($('#vNombre'), true); partir($('#fondoNombre'));
   }
-  mascarar($('.vitrina h1 em')); mascarar($('#fondoNombre')); $$('.pasos .n').forEach(mascarar);
-  pesoCursor($('.vitrina h1'));
+  mascarar($('#fondoNombre')); $$('.pasos .n').forEach(mascarar);
   encenderShaders();
   const cols = ()=>Math.max(1, getComputedStyle($('#grilla')).gridTemplateColumns.split(' ').length);
   revelar($$('.cab-sec p, #filtros, .aviso:not([hidden])'), 90);
