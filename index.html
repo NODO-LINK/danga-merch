@@ -48,7 +48,7 @@ input{font:inherit;font-size:16px;color:inherit;caret-color:var(--lila)}
 .liq .goo i{position:absolute;background:var(--c);transition:background-color 220ms ease}
 .liq .goo .base{inset:16px;border-radius:999px;transform-origin:50% 50%}
 .liq .goo .gota{left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;transform:scale(0)}
-.liq .txt{display:inline-flex;align-items:center;gap:inherit;pointer-events:none}
+.liq .ltxt{display:inline-flex;align-items:center;gap:inherit;pointer-events:none}
 .liq{position:relative;isolation:isolate}
 .liq:not(.btn):not(.chip){--c:#211a2e;border-color:transparent!important;background:none!important}
 @media (hover:hover) and (pointer:fine){.liq.icono:hover,.liq.flecha:not(:disabled):hover,.cant .liq:hover{--c:var(--morado)}}
@@ -437,31 +437,25 @@ const TIENDA = {
   logo: null,                // PENDIENTE (ej. 'logo.png')
   whatsapp: '',              // PENDIENTE (ej. '584121234567')
   moneda: '$',
-  ejemplo: true              // true = aviso "modelos de ejemplo"
+  ejemplo: false             // true = aviso "modelos de ejemplo"
 };
 
 /* =====================================================================
    PRODUCTOS. precio: null = "Consultar". destacado: sale en la vitrina.
    ===================================================================== */
 const PRODUCTOS = [
-  {id:'clasico-azul', img:'img/clasico-azul.webp', n:'Clásico Azul', ref:'41 mm · Acero', estilo:'clasico', destacado:true,
-   precio:null, mm:41, mov:'Automático', agua:'100 m', mat:'Acero y oro blanco', desc:'Bisel estriado, esfera azul con rayos de sol y fecha con lupa. Elegante para el día a día.'},
-  {id:'buceo-negro', img:'img/buceo-negro.webp', n:'Buceo Negro', ref:'41 mm · Acero', estilo:'buceo', sello:'Más pedido', destacado:true,
-   precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero', desc:'El reloj de buceo de siempre: bisel giratorio negro, índices luminosos y lupa sobre la fecha. Va con todo.'},
-  {id:'presidente-oro', img:'img/presidente-oro.webp', n:'Presidente Oro', ref:'40 mm · Oro', estilo:'presidente', sello:'Top', destacado:true,
-   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Oro amarillo', desc:'Todo en oro, con el día de la semana completo arriba y la fecha a las 3. Esfera verde intensa.'},
-  {id:'gmt-rojo-azul', img:'img/gmt-rojo-azul.webp', n:'GMT Rojo y Azul', ref:'40 mm · Acero', estilo:'gmt', sello:'Nuevo', destacado:true,
-   precio:null, mm:40, mov:'Automático · 2 husos', agua:'100 m', mat:'Acero', desc:'Bisel de 24 horas en rojo y azul para llevar dos horas a la vez. Brazalete de cinco eslabones.'},
-  {id:'crono-panda', img:'img/crono-panda.webp', n:'Cronógrafo Panda', ref:'40 mm · Acero', estilo:'crono', destacado:true,
-   precio:null, mm:40, mov:'Automático · cronógrafo', agua:'100 m', mat:'Acero', desc:'Esfera blanca con contadores negros y bisel taquimétrico. Hecho para medir vueltas.'},
-  {id:'buceo-verde', img:'img/buceo-verde.webp', n:'Buceo Verde', ref:'41 mm · Acero', estilo:'buceo',
-   precio:null, mm:41, mov:'Automático', agua:'300 m', mat:'Acero', desc:'Esfera y bisel verde profundo con brillo solar. Deportivo, pero se nota a distancia.'},
-  {id:'clasico-bicolor', img:'img/clasico-bicolor.webp', n:'Clásico Bicolor', ref:'36 mm · Acero y oro', estilo:'clasico',
-   precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero y oro amarillo', desc:'El bicolor de toda la vida: acero con eslabones centrales y bisel en oro, esfera champán.'},
-  {id:'oyster-menta', img:'img/oyster-menta.webp', n:'Oyster Menta', ref:'36 mm · Acero', estilo:'oyster',
-   precio:null, mm:36, mov:'Automático', agua:'100 m', mat:'Acero', desc:'Liso, limpio y con color: esfera menta, sin fecha y bisel pulido.'}
+  {id:'daydate-oro-onix', img:'img/daydate-oro-onix.webp', n:'Rolex Day-Date 40', ref:'Oro amarillo · Esfera ónix', estilo:'rolex', destacado:true,
+   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Oro amarillo 18 k', desc:'Esfera de ónix negro con índices de diamantes baguette, día de la semana completo arriba y bisel estriado. Brazalete President.'},
+  {id:'daydate-platino', img:'img/daydate-platino.webp', n:'Rolex Day-Date 40', ref:'Platino · Esfera azul hielo', estilo:'rolex', destacado:true,
+   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Platino 950', desc:'La esfera azul hielo que solo lleva el platino, bisel estriado y brazalete President.'},
+  {id:'nautilus-azul', img:'img/nautilus-azul.webp', n:'Patek Philippe Nautilus', ref:'Oro blanco · Esfera azul', estilo:'patek', destacado:true,
+   precio:null, mm:41, mov:'Automático', agua:'120 m', mat:'Oro blanco 18 k', desc:'Caja de líneas de ojo de buey, esfera azul degradada con relieve horizontal y brazalete integrado.'},
+  {id:'santos-acero', img:'img/santos-acero.webp', n:'Cartier Santos', ref:'Modelo grande · Acero', estilo:'cartier', destacado:true,
+   precio:null, mm:39.8, mov:'Automático', agua:'100 m', mat:'Acero', desc:'Caja cuadrada con tornillos a la vista, números romanos y agujas azuladas. Un clásico de la aviación.'},
+  {id:'datejust-verde', img:'img/datejust-verde.webp', n:'Rolex Datejust 41', ref:'Acero · Esfera verde menta', estilo:'rolex', destacado:true,
+   precio:null, mm:41, mov:'Automático', agua:'100 m', mat:'Acero Oystersteel', desc:'Esfera verde menta con rayos de sol, bisel liso y brazalete Jubilee. Fecha con lupa.'}
 ];
-const ESTILOS = [['todos','Todos'],['buceo','Buceo'],['gmt','GMT'],['clasico','Clásicos'],['presidente','Oro'],['crono','Cronógrafos'],['oyster','Oyster']];
+const ESTILOS = [['todos','Todos'],['rolex','Rolex'],['patek','Patek Philippe'],['cartier','Cartier']];
 
 /* ===================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -675,7 +669,7 @@ const FINO = matchMedia('(hover:hover) and (pointer:fine)').matches;
 function liquificar(raiz=document){
   raiz.querySelectorAll(':is(.btn,.icono,.flecha,.cant button):not(.liq)').forEach(b=>{
     b.classList.add('liq');
-    const txt = document.createElement('span'); txt.className = 'txt';
+    const txt = document.createElement('span'); txt.className = 'ltxt';
     while(b.firstChild) txt.appendChild(b.firstChild);
     b.innerHTML = '<span class="goo" aria-hidden="true"><i class="base"></i><i class="gota"></i></span>';
     b.appendChild(txt);
