@@ -79,7 +79,7 @@ header.solido{border-bottom-color:var(--linea)}
 
 /* ============ vitrina (portada) ============ */
 .vitrina{position:relative;padding:clamp(18px,3vw,36px) 0 clamp(48px,7vw,96px);overflow:hidden;isolation:isolate}
-.vitrina h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,4.6vw,64px);line-height:1.05;letter-spacing:-.01em;text-align:center;padding:0 20px;text-wrap:balance}
+.vitrina h1{font-family:'Bodoni Moda',serif;font-weight:900;font-variation-settings:'opsz' 96;text-transform:uppercase;font-size:clamp(38px,9.4vw,100px);line-height:.95;letter-spacing:-.015em;text-align:center;padding:0 16px;white-space:nowrap}
 .vitrina h1 em{color:var(--lila)}
 .escenario{position:relative;margin-top:clamp(4px,1vw,12px)}
 /* la luz morada: la región donde vive el color */
@@ -242,6 +242,9 @@ html:not(.listo) .vitrina .info-vitrina{opacity:0;transform:translateY(10px)}
   background-image:var(--relleno);background-size:var(--tam, var(--mw) var(--mh));background-position:calc(var(--px,0px) - var(--mx)) calc(var(--py,0px) - var(--my));background-repeat:no-repeat}
 /* 1 · "bien llevado." lila con un destello que cruza cada pocos segundos */
 .vitrina h1 em.mask{--relleno:linear-gradient(100deg,var(--lila) 0 38%,#fff 50%,var(--lila) 62% 100%);--tam:calc(var(--mw)*3) var(--mh);--px:calc(var(--brillo) - var(--mw)*2);animation:destello 7s 1.6s var(--ease-out) infinite}
+/* nombre de la tienda: plata con un destello que lo cruza cada pocos segundos */
+.vitrina h1.mask{animation:destello 7s 1.8s var(--ease-out) infinite;--relleno:linear-gradient(100deg,transparent 0 40%,rgba(255,255,255,.95) 50%,transparent 60% 100%),linear-gradient(180deg,#fff 0%,#ececec 50%,#a8a8a8 100%);--tam:calc(var(--mw)*3) var(--mh),var(--mw) var(--mh)}
+.vitrina h1.mask .l{background-position:calc(var(--brillo) - var(--mw)*2 - var(--mx)) calc(0px - var(--my)),calc(0px - var(--mx)) calc(0px - var(--my))}
 @keyframes destello{0%{--brillo:0px}22%,100%{--brillo:calc(var(--mw)*2)}}
 /* 2 · nombre gigante: acero cepillado que se apaga hacia abajo, como un reflejo */
 .fondo-nombre.mask{--relleno:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0.02) 72%,transparent 92%)}
@@ -351,7 +354,7 @@ html.vt .hoja,html.vt .velo{transition:none!important}
   .flota,.sombra{animation:none}
   .kt .l{transform:none!important;opacity:1!important;filter:none!important}
   .logo-fondo{animation:none}
-  .vitrina h1 em.mask,.cab-sec h2.kt.ve .l,.pasos .n{animation:none!important}
+  .vitrina h1.mask,.vitrina h1 em.mask,.cab-sec h2.kt.ve .l,.pasos .n{animation:none!important}
   .rev{opacity:1}.rev.ve,.tarjeta.entra{animation:none}
   .tarjeta .foto{transform:none}
   .pista{transform:none}
@@ -385,7 +388,7 @@ html.vt .hoja,html.vt .velo{transition:none!important}
 
 <main>
   <section class="vitrina" aria-label="Destacados">
-    <h1 class="sr">Danga Merch · Relojes</h1>
+    <h1 id="tituloTienda">Danga Merch</h1>
     <div class="escenario">
       <div class="logo-fondo" aria-hidden="true"></div>
       <div class="fondo-nombre" id="fondoNombre" aria-hidden="true"></div>
@@ -983,7 +986,7 @@ new MutationObserver(()=>{ if(!liquificar.pend){ liquificar.pend=true; queueMicr
 (function init(){
   const nombre = TIENDA.nombre || 'Tu Marca';
   document.title = nombre + ' · Relojes';
-  $('#nombreCab').textContent = nombre; $('#nombrePie').textContent = nombre;
+  $('#tituloTienda').textContent = nombre; $('#nombreCab').textContent = nombre; $('#nombrePie').textContent = nombre;
   $('#logo').classList.toggle('img', !!TIENDA.logo);
   $('#logo').innerHTML = TIENDA.logo ? `<img src="${esc(TIENDA.logo)}" alt="">` : esc(nombre.trim()[0]||'·');
   $('#pieWA').textContent = tel() ? '+'+tel() : 'WhatsApp: pendiente';
@@ -996,9 +999,9 @@ new MutationObserver(()=>{ if(!liquificar.pend){ liquificar.pend=true; queueMicr
   liquificar();
   if(!reduce){
     [...$$('.cab-sec h2'), $('.cierre h3')].forEach(h=>{ partir(h); vigiaTxt ? vigiaTxt.observe(h) : h.classList.add('ve'); });
-    partir($('#vNombre'), true); partir($('#fondoNombre'));
+    partir($('.vitrina h1')); partir($('#vNombre'), true); partir($('#fondoNombre'));
   }
-  mascarar($('#fondoNombre')); $$('.pasos .n').forEach(mascarar);
+  mascarar($('.vitrina h1')); mascarar($('#fondoNombre')); $$('.pasos .n').forEach(mascarar);
   encenderShaders();
   const cols = ()=>Math.max(1, getComputedStyle($('#grilla')).gridTemplateColumns.split(' ').length);
   revelar($$('.cab-sec p, #filtros, .aviso:not([hidden])'), 90);
