@@ -34,16 +34,23 @@ input{font:inherit;font-size:16px;color:inherit;caret-color:var(--lila)}
 /* botones: respuesta al toque (scale .97, 160 ms) */
 .btn,.chip,.icono,.flecha,.cant button{transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,color 200ms ease}
 .btn:active,.chip:active,.icono:active,.flecha:active,.cant button:active,.tarjeta:active{transform:scale(.97)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;--c:#231b30;color:var(--blanco)}
 .btn svg{width:19px;height:19px;flex:none}
-.btn.primario{background:var(--morado);color:#fff}
-.btn.borde{border:1px solid var(--linea2)}
-.btn.blanco{background:var(--blanco);color:var(--negro)}
+.btn.primario{--c:var(--morado);color:#fff}
+.btn.blanco{--c:var(--blanco);color:var(--negro)}
 @media (hover:hover) and (pointer:fine){
-  .btn.primario:hover{background:var(--morado-osc)}
-  .btn.borde:hover{border-color:var(--blanco)}
-  .btn.blanco:hover{background:#fff}
+  .btn.primario:hover{--c:#8b4cf7}
+  .btn.borde:hover{--c:#2e2440}
+  .btn.blanco:hover{--c:#fff}
 }
+/* liquid morph: el fondo es líquido (filtro gooey); el texto queda fuera del filtro y se ve nítido */
+.btn .goo{position:absolute;inset:-16px;filter:url(#goo);z-index:-1;pointer-events:none}
+.btn .goo i{position:absolute;background:var(--c);transition:background-color 220ms ease}
+.btn .goo .base{inset:16px;border-radius:999px;transform-origin:50% 50%}
+.btn .goo .gota{left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;transform:scale(0)}
+.btn .txt{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
+.btn.presiona .goo .base{animation:gelatina 520ms cubic-bezier(.2,.9,.3,1.2)}
+@keyframes gelatina{0%{transform:scale(1,1)}22%{transform:scale(1.06,.84)}48%{transform:scale(.97,1.07)}72%{transform:scale(1.015,.98)}100%{transform:scale(1,1)}}
 .icono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--linea2)}
 .icono svg{width:18px;height:18px}
 
@@ -70,7 +77,6 @@ header.solido{border-bottom-color:var(--linea)}
 .escenario::before{content:"";position:absolute;left:50%;top:50%;width:min(110vw,980px);aspect-ratio:1.5;transform:translate(-50%,-46%);background:radial-gradient(closest-side,rgba(124,58,237,.42),rgba(124,58,237,.12) 55%,transparent 75%);z-index:-1;pointer-events:none}
 /* nombre gigante del modelo, detrás del reloj */
 .fondo-nombre{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(84px,19vw,300px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;color:rgba(245,243,250,.075);z-index:-1;pointer-events:none;transition:opacity 260ms var(--ease-out),filter 260ms var(--ease-out),transform 260ms var(--ease-out)}
-.fondo-nombre.cambia{opacity:0;filter:blur(6px);transform:translateY(-55%)}
 .pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pista::-webkit-scrollbar{display:none}
 .diapo{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding-top:8px}
@@ -182,7 +188,6 @@ footer b{color:var(--blanco);font-family:'Bodoni Moda',serif;font-weight:400;let
 
 /* llegada de la portada: un solo momento */
 .vitrina .escenario,.vitrina .info-vitrina,.vitrina h1{transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out),filter 700ms var(--ease-out)}
-html:not(.listo) .vitrina h1{opacity:0;transform:translateY(10px)}
 html:not(.listo) .vitrina .escenario{opacity:0;transform:scale(.96);filter:blur(8px)}
 html:not(.listo) .vitrina .info-vitrina{opacity:0;transform:translateY(10px)}
 .vitrina .escenario{transition-delay:80ms}.vitrina .info-vitrina{transition-delay:200ms}
@@ -208,6 +213,15 @@ html:not(.listo) .vitrina .info-vitrina{opacity:0;transform:translateY(10px)}
   .tarjeta .icono{align-self:flex-start;width:40px;height:40px}
   .tarjeta .precio{margin-top:4px}
 }
+/* ============ kinetic type ============ */
+.kt .p{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:.06em .1em .16em;margin:-.06em -.1em -.16em}
+.kt .l{display:inline-block;transform:translateY(105%) rotate(7deg);transform-origin:0 100%;opacity:0;transition:transform 760ms var(--ease-out),opacity 420ms ease;transition-delay:calc(var(--i)*24ms)}
+.kt.ve .l{transform:none;opacity:1}
+.kt.rapido .l{transition-duration:520ms,300ms;transition-delay:calc(var(--i)*16ms)}
+.fondo-nombre.kt .p{overflow:visible}
+.fondo-nombre.kt .l{transform:translateY(22%) skewX(-8deg);filter:blur(8px);transition:transform 640ms var(--ease-out),opacity 420ms ease,filter 520ms ease;transition-delay:calc(var(--i)*28ms)}
+.fondo-nombre.kt.ve .l{transform:none;filter:none}
+
 /* ============ levitación ============ */
 .levita{display:grid;justify-items:center;--alto:-12px;--giro:.5deg}
 .flota{display:block;animation:flotar 6s ease-in-out infinite;animation-delay:var(--fd,0s);will-change:transform}
@@ -229,6 +243,8 @@ html.vt .hoja,html.vt .velo{transition:none!important}
 
 @media (prefers-reduced-motion:reduce){
   .flota,.sombra{animation:none}
+  .kt .l{transform:none!important;opacity:1!important;filter:none!important}
+  .btn.presiona .goo .base{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-property:opacity,background-color,border-color,color!important;transition-duration:180ms!important}
   html:not(.listo) .vitrina .escenario,html:not(.listo) .vitrina h1,html:not(.listo) .vitrina .info-vitrina{transform:none;filter:none}
@@ -236,6 +252,14 @@ html.vt .hoja,html.vt .velo{transition:none!important}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="goo" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+    <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/>
+    <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+  </filter>
+</svg>
 
 <header id="cabecera">
   <a class="marca" href="#" aria-label="Inicio"><span class="logo" id="logo"></span><b id="nombreCab"></b></a>
@@ -376,14 +400,14 @@ function pintarVitrina(){
 }
 function mostrarVitrina(i, inicial){
   vi = i; const p = DEST[i];
-  $('#vNombre').textContent = p.n; $('#vRef').textContent = p.ref||''; $('#vPrecio').textContent = dinero(p.precio);
+  if(inicial) $('#vNombre').textContent = p.n; else cinetico($('#vNombre'), p.n, true);
+  $('#vRef').textContent = p.ref||''; $('#vPrecio').textContent = dinero(p.precio);
   $('#vCuenta').textContent = `${i+1} / ${DEST.length}`;
   $('#ant').disabled = i===0; $('#sig').disabled = i===DEST.length-1;
   $$('#puntos i').forEach((d,k)=>d.classList.toggle('on',k===i));
   const fn = $('#fondoNombre');
-  if(inicial || reduce){ fn.textContent = p.n; return; }
-  fn.classList.add('cambia');
-  clearTimeout(fn._t); fn._t = setTimeout(()=>{ fn.textContent = p.n; fn.classList.remove('cambia'); }, 150);
+  if(inicial){ fn.textContent = p.n; return; }
+  cinetico(fn, p.n);
 }
 function irA(i){ const pista=$('#pista'); pista.scrollTo({left:i*pista.clientWidth, behavior:reduce?'auto':'smooth'}); }
 let rafV;
@@ -482,6 +506,8 @@ function pintarFicha(p){
         <button class="btn borde" data-preguntar="${p.id}">${I.wa}Preguntar</button>
       </div>
     </div>`;
+  liquificar($('#ficha'));
+  if(!reduce){ partir($('#fichaTitulo'), true); setTimeout(()=>$('#fichaTitulo')?.classList.add('ve'), 140); }
   history.replaceState(null,'','#reloj/'+id);
   abrirHoja($('#ficha'));
 }
@@ -547,6 +573,94 @@ $('#nombreCliente').addEventListener('input', e=>e.target.removeAttribute('aria-
 $('#cierreWA').onclick = ()=>wa(`Hola ${TIENDA.nombre}, busco un reloj que no vi en el catálogo.`);
 const cab=$('#cabecera'); addEventListener('scroll', ()=>cab.classList.toggle('solido', scrollY>8), {passive:true});
 
+/* ---------- botones líquidos ---------- */
+const FINO = matchMedia('(hover:hover) and (pointer:fine)').matches;
+function liquificar(raiz=document){
+  raiz.querySelectorAll('.btn:not(.liq)').forEach(b=>{
+    b.classList.add('liq');
+    const txt = document.createElement('span'); txt.className = 'txt';
+    while(b.firstChild) txt.appendChild(b.firstChild);
+    b.innerHTML = '<span class="goo" aria-hidden="true"><i class="base"></i><i class="gota"></i></span>';
+    b.appendChild(txt);
+  });
+}
+// la gota sigue al puntero con un resorte suave y abomba el borde del botón hacia él
+const gotas = new Map();
+function moverGotas(){
+  let vivas = false;
+  gotas.forEach((g, b)=>{
+    g.x += (g.tx-g.x)*0.22; g.y += (g.ty-g.y)*0.22; g.s += (g.ts-g.s)*0.2;
+    b._gota.style.transform = `translate(${g.x.toFixed(1)}px,${g.y.toFixed(1)}px) scale(${g.s.toFixed(3)})`;
+    if(Math.abs(g.tx-g.x)+Math.abs(g.ty-g.y)+Math.abs(g.ts-g.s) > 0.05) vivas = true;
+    else if(g.ts===0){ gotas.delete(b); }
+  });
+  if(vivas || gotas.size) requestAnimationFrame(moverGotas); else moverGotas.on = false;
+}
+function apuntar(b, cx, cy, escala){
+  if(reduce) return;
+  b._gota = b._gota || b.querySelector('.gota');
+  const r = b.getBoundingClientRect(), pad = 16;
+  const mx = r.width/2, my = r.height/2;
+  // empuja la gota un poco hacia afuera: cerca del borde, el líquido se estira hacia el puntero
+  const lx = mx + (cx - r.left - mx)*1.12, ly = my + (cy - r.top - my)*1.35;
+  const g = gotas.get(b) || {x:lx+pad, y:ly+pad, s:0};
+  g.tx = Math.max(-6, Math.min(r.width+6, lx)) + pad; g.ty = Math.max(-8, Math.min(r.height+8, ly)) + pad; g.ts = escala;
+  gotas.set(b, g);
+  if(!moverGotas.on){ moverGotas.on = true; requestAnimationFrame(moverGotas); }
+}
+if(FINO){
+  // la gota sigue viva hasta 26px fuera del botón: así el líquido se estira hacia el cursor al acercarse o alejarse
+  let actual = null;
+  const soltar = b=>{ const g=gotas.get(b); if(g){ const r=b.getBoundingClientRect(); g.tx=r.width/2+16; g.ty=r.height/2+16; g.ts=0; } };
+  document.addEventListener('pointermove', e=>{
+    let b = e.target.closest?.('.btn.liq');
+    if(!b && actual){ const r=actual.getBoundingClientRect(), m=26;
+      if(e.clientX>r.left-m && e.clientX<r.right+m && e.clientY>r.top-m && e.clientY<r.bottom+m) b = actual; }
+    if(actual && b!==actual) soltar(actual);
+    actual = b;
+    if(b) apuntar(b, e.clientX, e.clientY, 1);
+  }, {passive:true});
+  document.addEventListener('pointerleave', ()=>{ if(actual){ soltar(actual); actual=null; } });
+}
+document.addEventListener('pointerdown', e=>{
+  const b = e.target.closest?.('.btn.liq'); if(!b || reduce) return;
+  b.classList.remove('presiona'); void b.offsetWidth; b.classList.add('presiona');
+  apuntar(b, e.clientX, e.clientY, 1.7);                       // la gota salpica al tocar…
+  setTimeout(()=>{ const g=gotas.get(b); if(g) g.ts = FINO && b.matches(':hover') ? 1 : 0; }, 180);   // …y se vuelve a fundir
+});
+document.addEventListener('animationend', e=>{ if(e.animationName==='gelatina') e.target.closest('.btn')?.classList.remove('presiona'); });
+
+/* ---------- kinetic type ---------- */
+function partir(el, rapido){
+  const texto = el.textContent.trim();
+  el.setAttribute('aria-label', texto);
+  let i = 0;
+  const recorrer = nodo => {
+    [...nodo.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w=>{
+          if(!w) return;
+          if(/^\s+$/.test(w)){ frag.appendChild(document.createTextNode(' ')); return; }
+          const p = document.createElement('span'); p.className = 'p'; p.setAttribute('aria-hidden','true');
+          [...w].forEach(ch=>{ const l=document.createElement('span'); l.className='l'; l.textContent=ch; l.style.setProperty('--i', i++); p.appendChild(l); });
+          frag.appendChild(p);
+        });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1 && n.tagName!=='BR') recorrer(n);
+    });
+  };
+  recorrer(el);
+  el.classList.add('kt'); el.classList.toggle('rapido', !!rapido); el.classList.remove('ve');
+}
+function cinetico(el, texto, rapido){   // cambia el texto y lo arma letra por letra
+  if(texto!=null) el.textContent = texto;
+  if(reduce){ el.classList.remove('kt'); return; }
+  partir(el, rapido);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ve')));
+}
+const vigiaTxt = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('ve'); vigiaTxt.unobserve(e.target); } }),{rootMargin:'0px 0px -12% 0px'}) : null;
+
 /* ---------- arranque ---------- */
 (function init(){
   const nombre = TIENDA.nombre || 'Tu Marca';
@@ -560,9 +674,15 @@ const cab=$('#cabecera'); addEventListener('scroll', ()=>cab.classList.toggle('s
   $('#aviso').hidden = !TIENDA.ejemplo;
   $('#nombreCliente').value = localStorage.getItem('relojes_nombre')||'';
   pintarVitrina(); pintarFiltros(); pintarGrilla(); guardar();
+  liquificar();
+  if(!reduce){
+    partir($('.vitrina h1'));
+    [...$$('.cab-sec h2'), $('.cierre h3')].forEach(h=>{ partir(h); vigiaTxt ? vigiaTxt.observe(h) : h.classList.add('ve'); });
+    partir($('#vNombre'), true); partir($('#fondoNombre'));
+  }
   // la portada entra cuando la primera foto está lista (sin saltos)
   const primera = $('#pista img');
-  const listo = ()=>requestAnimationFrame(()=>document.documentElement.classList.add('listo'));
+  const listo = ()=>requestAnimationFrame(()=>{ document.documentElement.classList.add('listo'); ['.vitrina h1','#vNombre','#fondoNombre'].forEach(q=>$(q).classList.add('ve')); });
   primera ? primera.decode().then(listo, listo) : listo();
   setTimeout(listo, 1200);
   const m = location.hash.match(/^#reloj\/(.+)$/); if(m) abrir(m[1]);
