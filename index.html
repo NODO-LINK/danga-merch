@@ -108,6 +108,7 @@ header.solido{border-bottom-color:var(--linea)}
 .tarjeta{display:flex;flex-direction:column;text-align:left;cursor:pointer;transition:transform 160ms var(--ease-out)}
 .tarjeta .foto{position:relative;border-radius:var(--r);background:radial-gradient(70% 55% at 50% 52%,#241a36 0%,var(--sup) 70%);padding:18px 16%;overflow:hidden}
 .tarjeta .foto img{width:100%;aspect-ratio:5/8;object-fit:contain;transition:transform 400ms var(--ease-out)}
+.tarjeta .foto .levita{width:100%}
 .tarjeta .sello{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--lila);background:rgba(11,9,16,.7);border:1px solid rgba(185,160,255,.35);border-radius:999px;padding:4px 10px}
 .tarjeta .pie{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0}
 .tarjeta h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:21px;line-height:1.15}
@@ -207,7 +208,27 @@ html:not(.listo) .vitrina .info-vitrina{opacity:0;transform:translateY(10px)}
   .tarjeta .icono{align-self:flex-start;width:40px;height:40px}
   .tarjeta .precio{margin-top:4px}
 }
+/* ============ levitación ============ */
+.levita{display:grid;justify-items:center;--alto:-12px;--giro:.5deg}
+.flota{display:block;animation:flotar 6s ease-in-out infinite;animation-delay:var(--fd,0s);will-change:transform}
+.sombra{display:block;width:56%;height:22px;margin-top:-8px;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));animation:sombra 6s ease-in-out infinite;animation-delay:var(--fd,0s)}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(var(--alto)) rotate(var(--giro))}}
+@keyframes sombra{0%,100%{transform:scaleX(1);opacity:.95}50%{transform:scaleX(.74);opacity:.5}}
+.quieto .flota,.quieto .sombra,body.bloqueado main .flota,body.bloqueado main .sombra{animation-play-state:paused}
+.tarjeta .levita{--alto:-7px;--giro:-.4deg}
+.ficha .levita{--alto:-10px}
+
+/* ============ elemento compartido (View Transitions) ============ */
+html.vt .hoja,html.vt .velo{transition:none!important}
+::view-transition-group(*){animation-duration:460ms;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:300ms}
+::view-transition-group(root){z-index:0}
+::view-transition-group(hoja){z-index:1}
+::view-transition-group(reloj){z-index:3}
+::view-transition-old(reloj),::view-transition-new(reloj){height:100%;object-fit:contain;animation-duration:460ms}
+
 @media (prefers-reduced-motion:reduce){
+  .flota,.sombra{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-property:opacity,background-color,border-color,color!important;transition-duration:180ms!important}
   html:not(.listo) .vitrina .escenario,html:not(.listo) .vitrina h1,html:not(.listo) .vitrina .info-vitrina{transform:none;filter:none}
@@ -340,10 +361,16 @@ const foto = (p, {prioridad=false}={}) => p.img
   ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" width="800" height="1280" decoding="async" ${prioridad?'fetchpriority="high"':'loading="lazy"'} draggable="false">`
   : `<div style="aspect-ratio:5/8;display:grid;place-items:center;color:var(--gris);font-size:13px">Foto pendiente</div>`;
 
+let nFlota = 0;   // cada reloj flota con su propio desfase
+const flotante = (p, op={}) => `<span class="levita" style="--fd:-${((nFlota++)*1.37)%6}s"><span class="flota">${foto(p,op)}</span><span class="sombra" aria-hidden="true"></span></span>`;
+const vigia = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('quieto',!e.isIntersecting)),{rootMargin:'80px'}) : null;
+const vigilar = raiz => vigia && raiz.querySelectorAll('.levita').forEach(el=>vigia.observe(el));
+
 /* ---------- vitrina ---------- */
 let vi = 0;
 function pintarVitrina(){
-  $('#pista').innerHTML = DEST.map((p,i)=>`<div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${DEST.length}"><button data-abrir="${p.id}" aria-label="Ver detalles de ${esc(p.n)}">${foto(p,{prioridad:i===0})}</button></div>`).join('');
+  $('#pista').innerHTML = DEST.map((p,i)=>`<div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${DEST.length}"><button data-abrir="${p.id}" aria-label="Ver detalles de ${esc(p.n)}">${flotante(p,{prioridad:i===0})}</button></div>`).join('');
+  vigilar($('#pista'));
   $('#puntos').innerHTML = DEST.map(()=>'<i></i>').join('');
   mostrarVitrina(0, true);
 }
@@ -367,7 +394,7 @@ $('#pista').addEventListener('scroll', ()=>{ cancelAnimationFrame(rafV); rafV=re
 $('#ant').onclick = ()=>irA(Math.max(0,vi-1));
 $('#sig').onclick = ()=>irA(Math.min(DEST.length-1,vi+1));
 $('#vAgregar').onclick = ()=>agregar(DEST[vi].id);
-$('#vVer').onclick = ()=>abrir(DEST[vi].id);
+$('#vVer').onclick = ()=>abrir(DEST[vi].id, $$('#pista .diapo')[vi]?.querySelector('img'));
 $('#pista').addEventListener('keydown', e=>{ if(e.key==='ArrowRight'){e.preventDefault();$('#sig').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('#ant').click();} });
 
 /* ---------- catálogo ---------- */
@@ -380,12 +407,13 @@ function pintarGrilla(){
   const lista = PRODUCTOS.filter(p=>filtro==='todos'||p.estilo===filtro);
   $('#grilla').innerHTML = lista.length ? lista.map(p=>`
     <article class="tarjeta" data-abrir="${p.id}" tabindex="0" aria-label="${esc(p.n)}, ${dinero(p.precio)}">
-      <div class="foto">${foto(p)}${p.sello?`<span class="sello">${esc(p.sello)}</span>`:''}</div>
+      <div class="foto">${flotante(p)}${p.sello?`<span class="sello">${esc(p.sello)}</span>`:''}</div>
       <div class="pie">
         <div><h3>${esc(p.n)}</h3><div class="ref">${esc(p.ref||'')}</div><div class="precio num">${dinero(p.precio)}</div></div>
         <button class="icono" data-agregar="${p.id}" aria-label="Agregar ${esc(p.n)} al pedido">${I.mas}</button>
       </div>
     </article>`).join('') : '<p class="vacio">Aún no hay relojes en esta categoría.</p>';
+  vigilar($('#grilla'));
 }
 
 /* ---------- hojas (ficha y pedido) ---------- */
@@ -398,17 +426,48 @@ function abrirHoja(el){
   setTimeout(()=>el.querySelector('[data-cerrar]')?.focus({preventScroll:true}), 60);
 }
 function cerrarHoja(rapido){
-  const el = abierta; if(!el) return; abierta = null;
+  const el = abierta; if(!el) return;
+  if(!rapido && el===$('#ficha') && VT){
+    const id = location.hash.replace('#reloj/','');
+    const destino = (origenFicha && origenFicha.isConnected) ? origenFicha
+      : [...$$('#grilla .tarjeta, #pista .diapo button')].find(x=>x.dataset.abrir===id && visible(x))?.querySelector('img');
+    if(visible(destino)){ origenFicha = null; return compartir($('#ficha .img img'), destino, ()=>cerrarHoja(true)); }
+  }
+  abierta = null;
   el.classList.remove('on'); $('#velo').classList.remove('on'); document.body.classList.remove('bloqueado');
   setTimeout(()=>{ if(!el.classList.contains('on')) el.hidden = true; }, rapido?0:280);
   if(location.hash.startsWith('#reloj/')) history.replaceState(null,'',location.pathname+location.search);
   if(!rapido) focoPrevio?.focus?.({preventScroll:true});
 }
-function abrir(id){
+const VT = !!document.startViewTransition && !reduce;
+let origenFicha = null;
+const visible = el => { if(!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); return r.width>0 && r.bottom>0 && r.top<innerHeight && r.right>0 && r.left<innerWidth; };
+function compartir(antes, despues, cambio){   // la foto viaja de "antes" a "despues" (elementos o funciones que los devuelven)
+  if(!VT || !visible(antes)) return cambio();
+  document.documentElement.classList.add('vt');
+  antes.style.viewTransitionName = 'reloj';
+  const t = document.startViewTransition(async ()=>{
+    antes.style.viewTransitionName = '';
+    cambio();
+    const d = typeof despues==='function' ? despues() : despues;
+    if(d){ d.style.viewTransitionName = 'reloj'; try{ await d.decode(); }catch{} }
+    $('#ficha').style.viewTransitionName = 'hoja';
+  });
+  t.finished.finally(()=>{
+    document.documentElement.classList.remove('vt');
+    $$('[style*="view-transition-name"]').forEach(el=>el.style.viewTransitionName='');
+  });
+}
+function abrir(id, origen){
   const p = PROD[id]; if(!p) return;
+  origenFicha = origen || null;
+  compartir(origen, ()=>$('#ficha .img img'), ()=>pintarFicha(p));
+}
+function pintarFicha(p){
+  const id = p.id;
   $('#ficha').innerHTML = `
     <button class="icono cerrar" data-cerrar aria-label="Cerrar">${I.x}</button>
-    <div class="img">${foto(p,{prioridad:true})}</div>
+    <div class="img">${flotante(p,{prioridad:true})}</div>
     <div class="txt">
       <h2 id="fichaTitulo">${esc(p.n)}</h2>
       <div class="ref">${esc(p.ref||'')}</div>
@@ -465,7 +524,7 @@ document.addEventListener('click', e=>{
   const t=e.target.closest('[data-agregar],[data-abrir],[data-f],[data-cerrar],[data-mas],[data-menos],[data-preguntar]'); if(!t) return;
   if(t.dataset.agregar){ e.stopPropagation(); return agregar(t.dataset.agregar); }
   if(t.dataset.f){ filtro=t.dataset.f; pintarFiltros(); pintarGrilla(); return; }
-  if(t.dataset.abrir) return abrir(t.dataset.abrir);
+  if(t.dataset.abrir) return abrir(t.dataset.abrir, t.querySelector('img'));
   if(t.hasAttribute('data-cerrar')) return cerrarHoja();
   if(t.dataset.mas){ pedido.find(i=>i.id===t.dataset.mas).c++; guardar(); return pintarPedido(); }
   if(t.dataset.menos){ const it=pedido.find(i=>i.id===t.dataset.menos); if(--it.c<=0) pedido=pedido.filter(i=>i!==it); guardar(); return pintarPedido(); }
@@ -473,7 +532,7 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && abierta) cerrarHoja();
-  if((e.key==='Enter'||e.key===' ') && e.target.matches('.tarjeta')){ e.preventDefault(); abrir(e.target.dataset.abrir); }
+  if((e.key==='Enter'||e.key===' ') && e.target.matches('.tarjeta')){ e.preventDefault(); abrir(e.target.dataset.abrir, e.target.querySelector('img')); }
   if(e.key==='Tab' && abierta){   // el foco no se escapa de la hoja abierta
     const f=[...abierta.querySelectorAll('button,input,[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled);
     if(!f.length) return; const a=f[0], z=f[f.length-1];
