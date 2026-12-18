@@ -341,6 +341,12 @@ header.oculto{transform:translateY(-100%)}
 #cuenta.salta{animation:salta 520ms cubic-bezier(.2,.9,.3,1.4)}
 @keyframes salta{30%{transform:scale(1.7)}60%{transform:scale(.9)}}
 #cuenta{display:inline-block}
+/* ============ el reloj tocado sube a la portada ============ */
+.subiendo{position:fixed;z-index:96;pointer-events:none;object-fit:contain;transform-origin:0 0;will-change:transform,filter}
+.subiendo.fantasma{opacity:.28}
+.onda{position:fixed;z-index:95;pointer-events:none;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 40px rgba(255,255,255,.45),inset 0 0 30px rgba(255,255,255,.25)}
+.logo-fondo.pulso{animation:logo-gira 90s linear infinite,pulso 900ms var(--ease-out)}
+@keyframes pulso{0%{filter:brightness(1)}25%{filter:brightness(2.6)}100%{filter:brightness(1)}}
 /* ============ elemento compartido (View Transitions) ============ */
 html.vt .hoja,html.vt .velo{transition:none!important}
 ::view-transition-group(*){animation-duration:460ms;animation-timing-function:cubic-bezier(.32,.72,0,1)}
@@ -662,7 +668,7 @@ document.addEventListener('click', e=>{
   const t=e.target.closest('[data-agregar],[data-abrir],[data-f],[data-cerrar],[data-mas],[data-menos],[data-preguntar]'); if(!t) return;
   if(t.dataset.agregar){ e.stopPropagation(); return agregar(t.dataset.agregar, t); }
   if(t.dataset.f){ if(t.dataset.f===filtro) return; filtro=t.dataset.f; $$('#filtros .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.f===filtro)); moverIndicador(); return filtrar(); }
-  if(t.dataset.abrir) return abrir(t.dataset.abrir, t.querySelector('img'));
+  if(t.dataset.abrir) return t.matches('.tarjeta') ? subir(t.dataset.abrir, t.querySelector('img')) : abrir(t.dataset.abrir, t.querySelector('img'));
   if(t.hasAttribute('data-cerrar')) return cerrarHoja();
   if(t.dataset.mas){ pedido.find(i=>i.id===t.dataset.mas).c++; guardar(); return pintarPedido(); }
   if(t.dataset.menos){ const it=pedido.find(i=>i.id===t.dataset.menos); if(--it.c<=0) pedido=pedido.filter(i=>i!==it); guardar(); return pintarPedido(); }
@@ -670,7 +676,7 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && abierta) cerrarHoja();
-  if((e.key==='Enter'||e.key===' ') && e.target.matches('.tarjeta')){ e.preventDefault(); abrir(e.target.dataset.abrir, e.target.querySelector('img')); }
+  if((e.key==='Enter'||e.key===' ') && e.target.matches('.tarjeta')){ e.preventDefault(); subir(e.target.dataset.abrir, e.target.querySelector('img')); }
   if(e.key==='Tab' && abierta){   // el foco no se escapa de la hoja abierta
     const f=[...abierta.querySelectorAll('button,input,[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled);
     if(!f.length) return; const a=f[0], z=f[f.length-1];
@@ -958,6 +964,60 @@ addEventListener('scroll', ()=>{ cancelAnimationFrame(rafS); rafS=requestAnimati
   ultY=y;
   if(!reduce && y<innerHeight*1.2){ $('#fondoNombre').style.setProperty('--parx', (-y*.35).toFixed(1)+'px'); $('#pista').style.setProperty('--pary', (y*.18).toFixed(1)+'px'); }
 }); }, {passive:true});
+
+/* ============ tocar un reloj del catálogo: sube volando y reemplaza al de la portada ============ */
+let enVuelo = false;
+function subir(id, origen){
+  const i = DEST.findIndex(p=>p.id===id);
+  if(i<0) return abrir(id, origen);
+  if(enVuelo) return;
+  const pista=$('#pista'), diapos=$$('#pista .diapo');
+  const cambiar = ()=>{ pista.scrollTo({left:i*pista.clientWidth, behavior:'instant'}); if(i!==vi) mostrarVitrina(i); };
+  if(reduce || !origen || !origen.getBoundingClientRect().width){ cambiar(); scrollTo({top:0, behavior:'instant'}); return; }
+  enVuelo = true;
+  cab.classList.remove('oculto');
+  const a = origen.getBoundingClientRect(), y0 = scrollY;
+  cambiar();
+  const destino = diapos[i].querySelector('img'), lev = diapos[i].querySelector('.levita');
+  const pary = parseFloat(pista.style.getPropertyValue('--pary'))||0;
+  const d0 = destino.getBoundingClientRect();
+  const b = {left:d0.left, top:d0.top + y0 - pary, width:d0.width, height:d0.height};   // dónde queda al llegar arriba
+  lev.style.opacity = 0; origen.style.visibility = 'hidden';
+  const sx = b.width/a.width, sy = b.height/a.height, dx = b.left-a.left, dy = b.top-a.top;
+  const DUR = 1050;
+  const marcos = [
+    {transform:'translate(0,0) scale(1,1) rotate(0deg)', filter:'drop-shadow(0 0 0 rgba(255,255,255,0))'},
+    {transform:`translate(${dx*.18}px,${dy*.12 - 40}px) scale(1.18) rotate(-7deg)`, filter:'drop-shadow(0 30px 50px rgba(255,255,255,.35))', offset:.28},
+    {transform:`translate(${dx*.75}px,${dy*.8}px) scale(${sx*1.12},${sy*1.12}) rotate(4deg)`, filter:'drop-shadow(0 40px 70px rgba(255,255,255,.45))', offset:.74},
+    {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy}) rotate(0deg)`, filter:'drop-shadow(0 0 0 rgba(255,255,255,0))'}
+  ];
+  const clon = fan=>{ const c=origen.cloneNode(); c.removeAttribute('style'); c.removeAttribute('id'); c.className='subiendo'+(fan?' fantasma':''); c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`; document.body.appendChild(c); return c; };
+  const fantasmas = [clon(true), clon(true)];
+  const prin = clon(false);
+  const curva = 'cubic-bezier(.65,0,.25,1)';
+  fantasmas.forEach((f,k)=>f.animate(marcos.map(m=>({...m, filter:'blur(3px)'})), {duration:DUR, delay:(k+1)*55, easing:curva, fill:'both'}));
+  const vuelo = prin.animate(marcos, {duration:DUR, easing:curva, fill:'both'});
+  // la página sube al mismo ritmo
+  const t0 = performance.now(), ease = t=>t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const paso = ahora=>{ const t=Math.min(1,(ahora-t0)/DUR); window.scrollTo({top:y0*(1-ease(t)), behavior:'instant'}); if(t<1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+  const fin = ()=>{
+    lev.style.opacity = '';
+    lev.animate([{transform:'scale(1.07,.93)'},{transform:'scale(.97,1.04)', offset:.45},{transform:'scale(1)'}], {duration:520, easing:'cubic-bezier(.2,.9,.3,1.3)'});
+    prin.remove(); fantasmas.forEach(f=>f.remove());
+    origen.style.visibility = ''; origen.animate([{opacity:0},{opacity:1}], {duration:400});
+    // onda de impacto y destello del logo
+    const r = destino.getBoundingClientRect(), tam = Math.max(r.width, r.height)*.9;
+    const o = document.createElement('div'); o.className='onda';
+    o.style.cssText = `left:${r.left+r.width/2-tam/2}px;top:${r.top+r.height/2-tam/2}px;width:${tam}px;height:${tam}px`;
+    document.body.appendChild(o);
+    o.animate([{transform:'scale(.35)', opacity:1},{transform:'scale(1.9)', opacity:0}], {duration:800, easing:'cubic-bezier(.23,1,.32,1)'}).finished.then(()=>o.remove());
+    const lf=$('.logo-fondo'); lf.classList.remove('pulso'); void lf.offsetWidth; lf.classList.add('pulso');
+    diapos[i].querySelector('button')?.focus({preventScroll:true});
+    enVuelo = false;
+  };
+  vuelo.finished.then(fin, fin);
+}
 
 /* ============ el reloj vuela al pedido ============ */
 function volar(img){
