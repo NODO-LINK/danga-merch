@@ -591,18 +591,48 @@ const TIENDA = {
    PRODUCTOS. precio: null = "Consultar". destacado: sale en la vitrina.
    ===================================================================== */
 let PRODUCTOS = [
-  {id:'daydate-oro-onix', img:'img/daydate-oro-onix.webp', n:'Rolex Day-Date 40', ref:'Oro amarillo · Esfera ónix', estilo:'rolex', destacado:true,
-   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Oro amarillo 18 k', desc:'Esfera de ónix negro con índices de diamantes baguette, día de la semana completo arriba y bisel estriado. Brazalete President.'},
-  {id:'daydate-platino', img:'img/daydate-platino.webp', n:'Rolex Day-Date 40', ref:'Platino · Esfera azul hielo', estilo:'rolex', destacado:true,
-   precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Platino 950', desc:'La esfera azul hielo que solo lleva el platino, bisel estriado y brazalete President.'},
-  {id:'nautilus-azul', img:'img/nautilus-azul.webp', n:'Patek Philippe Nautilus', ref:'Oro blanco · Esfera azul', estilo:'patek', destacado:true,
-   precio:null, mm:41, mov:'Automático', agua:'120 m', mat:'Oro blanco 18 k', desc:'Caja de líneas de ojo de buey, esfera azul degradada con relieve horizontal y brazalete integrado.'},
-  {id:'santos-acero', img:'img/santos-acero.webp', n:'Cartier Santos', ref:'Modelo grande · Acero', estilo:'cartier', destacado:true,
-   precio:null, mm:39.8, mov:'Automático', agua:'100 m', mat:'Acero', desc:'Caja cuadrada con tornillos a la vista, números romanos y agujas azuladas. Un clásico de la aviación.'},
-  {id:'datejust-verde', img:'img/datejust-verde.webp', n:'Rolex Datejust 41', ref:'Acero · Esfera verde menta', estilo:'rolex', destacado:true,
-   precio:null, mm:41, mov:'Automático', agua:'100 m', mat:'Acero Oystersteel', desc:'Esfera verde menta con rayos de sol, bisel liso y brazalete Jubilee. Fecha con lupa.'}
+  {id:'poedagar-buceo-blanco', img:'img/poedagar-buceo-blanco.webp', n:'Poedagar Buceo', ref:'Acero · Esfera blanca', estilo:'poedagar', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:'30 m', mat:'Acero', desc:'Bisel giratorio con números grandes, esfera blanca con índices luminosos y fecha con lupa.'},
+  {id:'poedagar-daydate-plata', img:'img/poedagar-daydate-plata.webp', n:'Poedagar Day-Date', ref:'Acero · Esfera plateada, números arábigos', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Día de la semana arriba y fecha a las 3, números arábigos, bisel estriado y brazalete de eslabones finos.'},
+  {id:'poedagar-crono-negro', img:'img/poedagar-crono-negro.webp', n:'Poedagar Cronógrafo', ref:'Acero · Esfera negra, subesferas plateadas', estilo:'poedagar', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Esfera negra con tres subesferas plateadas en contraste y caja de acero cepillado.'},
+  {id:'poedagar-buceo-negro', img:'img/poedagar-buceo-negro.webp', n:'Poedagar Buceo', ref:'Acero · Esfera negra', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:'30 m', mat:'Acero', desc:'Bisel giratorio, esfera negra con índices luminosos y fecha con lupa.'},
+  {id:'binbond-octo-negro', img:'img/binbond-octo-negro.webp', n:'Binbond Cronógrafo Octagonal', ref:'Todo negro · Fase lunar', estilo:'binbond', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero en negro', desc:'Caja octagonal con tornillos, totalmente negro, cronógrafo y fase lunar.'},
+  {id:'poedagar-daydate-negro', img:'img/poedagar-daydate-negro.webp', n:'Poedagar Day-Date', ref:'Acero · Esfera negra, números arábigos', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Día de la semana arriba y fecha a las 3 sobre esfera negra, bisel estriado y brazalete de eslabones finos.'},
+  {id:'binbond-octo-blanco', img:'img/binbond-octo-blanco.webp', n:'Binbond Cronógrafo Octagonal', ref:'Acero · Esfera blanca, fase lunar', estilo:'binbond', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja octagonal de acero, esfera blanca texturizada, cronógrafo y fase lunar.'},
+  {id:'poedagar-dama-amarillo', img:'img/poedagar-dama-amarillo.webp', n:'Poedagar Dama', ref:'Bicolor oro rosa · Esfera amarilla', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero y oro rosa', desc:'Caja cojín bicolor con esfera amarilla de líneas horizontales.'},
+  {id:'esqueleto-tonneau-negro', img:'img/esqueleto-tonneau-negro.webp', n:'Esqueleto Tonneau', ref:'Negro · Correa de silicona', estilo:'otras', destacado:true,
+   precio:null, mm:null, mov:null, agua:null, mat:null, desc:'Caja tonneau negra con esfera esqueleto que deja ver la maquinaria. Correa de silicona.'},
+  {id:'nibosi-1985-tiffany', img:'img/nibosi-1985-tiffany.webp', n:'Nibosi 1985', ref:'Acero · Esfera azul tiffany', estilo:'nibosi', destacado:true,
+   precio:null, mm:null, mov:null, agua:null, mat:'Acero', desc:'Caja cojín de acero con esfera azul tiffany de líneas horizontales y fecha.'},
+  {id:'poedagar-dama-negro', img:'img/poedagar-dama-negro.webp', n:'Poedagar Dama', ref:'Acero · Esfera negra', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja cojín de acero con esfera negra de líneas horizontales.'},
+  {id:'poedagar-dama-rosado', img:'img/poedagar-dama-rosado.webp', n:'Poedagar Dama', ref:'Acero · Esfera rosada', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja cojín de acero con esfera rosada de líneas horizontales.'},
+  {id:'nibosi-1985-dorado', img:'img/nibosi-1985-dorado.webp', n:'Nibosi 1985', ref:'Dorado · Esfera dorada', estilo:'nibosi', destacado:true,
+   precio:null, mm:null, mov:null, agua:null, mat:'Acero dorado', desc:'Todo dorado: caja cojín, brazalete y esfera de líneas horizontales con fecha.'},
+  {id:'nibosi-1985-oro-rosa', img:'img/nibosi-1985-oro-rosa.webp', n:'Nibosi 1985', ref:'Oro rosa · Esfera marrón', estilo:'nibosi', destacado:false,
+   precio:null, mm:null, mov:null, agua:null, mat:'Acero oro rosa', desc:'Caja y brazalete en tono oro rosa con esfera marrón chocolate y fecha.'},
+  {id:'binbond-cojin-azul', img:'img/binbond-cojin-azul.webp', n:'Binbond Fase Lunar', ref:'Negro · Esfera azul', estilo:'binbond', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero en negro', desc:'Caja cojín negra con esfera azul de líneas horizontales y fase lunar a las 6.'},
+  {id:'poedagar-dama-blanco', img:'img/poedagar-dama-blanco.webp', n:'Poedagar Dama', ref:'Acero · Esfera blanca', estilo:'poedagar', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja cojín de acero con esfera blanca de líneas horizontales.'},
+  {id:'mstianq-cuadrado-aqua', img:'img/mstianq-cuadrado-aqua.webp', n:'Mstianq Cuadrado', ref:'Acero · Esfera aqua', estilo:'mstianq', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja cuadrada con esfera aqua de rayos de sol y brazalete de eslabones finos.'},
+  {id:'mstianq-cuadrado-plata', img:'img/mstianq-cuadrado-plata.webp', n:'Mstianq Cuadrado', ref:'Acero · Esfera plateada', estilo:'mstianq', destacado:false,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja cuadrada con esfera plateada de rayos de sol y brazalete de eslabones finos.'},
+  {id:'poedagar-crono-cuero', img:'img/poedagar-crono-cuero.webp', n:'Poedagar Cronógrafo', ref:'Esfera blanca · Correa de cuero negra', estilo:'poedagar', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero y cuero', desc:'Cronógrafo con fase lunar, bisel taquímetro negro y correa de cuero negra.'},
+  {id:'binbond-octo-azul', img:'img/binbond-octo-azul.webp', n:'Binbond Cronógrafo Octagonal', ref:'Acero · Esfera azul', estilo:'binbond', destacado:true,
+   precio:null, mm:null, mov:'Cuarzo', agua:null, mat:'Acero', desc:'Caja octagonal de acero, esfera azul, cronógrafo y fecha.'}
 ];
-let ESTILOS = [['todos','Todos'],['rolex','Rolex'],['patek','Patek Philippe'],['cartier','Cartier']];
+let ESTILOS = [['todos', 'Todos'], ['poedagar', 'Poedagar'], ['binbond', 'Binbond'], ['nibosi', 'Nibosi'], ['mstianq', 'Mstianq'], ['otras', 'Otras']];
 
 /* ===================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -735,7 +765,7 @@ function pintarFicha(p){
       <div class="ref">${esc(p.ref||'')}</div>
       <p class="desc">${esc(p.desc||'')}</p>
       <div class="datos">
-        <div>Caja<b>${esc(p.mm)} mm</b></div><div>Movimiento<b>${esc(p.mov||'—')}</b></div>
+        <div>Caja<b>${p.mm?esc(p.mm)+' mm':'—'}</b></div><div>Movimiento<b>${esc(p.mov||'—')}</b></div>
         <div>Resistencia<b>${esc(p.agua||'—')}</b></div><div>Material<b>${esc(p.mat||'—')}</b></div>
       </div>
       <div class="precio num">${dinero(p.precio)}</div>
