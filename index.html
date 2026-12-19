@@ -574,6 +574,7 @@ html.vt .hoja,html.vt .velo{transition:none!important}
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="firebase-config.js"></script>
 <script>
 /* =====================================================================
    CONFIGURACIÓN DE LA TIENDA  ← PENDIENTE: nombre, logo y WhatsApp
@@ -589,7 +590,7 @@ const TIENDA = {
 /* =====================================================================
    PRODUCTOS. precio: null = "Consultar". destacado: sale en la vitrina.
    ===================================================================== */
-const PRODUCTOS = [
+let PRODUCTOS = [
   {id:'daydate-oro-onix', img:'img/daydate-oro-onix.webp', n:'Rolex Day-Date 40', ref:'Oro amarillo · Esfera ónix', estilo:'rolex', destacado:true,
    precio:null, mm:40, mov:'Automático', agua:'100 m', mat:'Oro amarillo 18 k', desc:'Esfera de ónix negro con índices de diamantes baguette, día de la semana completo arriba y bisel estriado. Brazalete President.'},
   {id:'daydate-platino', img:'img/daydate-platino.webp', n:'Rolex Day-Date 40', ref:'Platino · Esfera azul hielo', estilo:'rolex', destacado:true,
@@ -601,12 +602,12 @@ const PRODUCTOS = [
   {id:'datejust-verde', img:'img/datejust-verde.webp', n:'Rolex Datejust 41', ref:'Acero · Esfera verde menta', estilo:'rolex', destacado:true,
    precio:null, mm:41, mov:'Automático', agua:'100 m', mat:'Acero Oystersteel', desc:'Esfera verde menta con rayos de sol, bisel liso y brazalete Jubilee. Fecha con lupa.'}
 ];
-const ESTILOS = [['todos','Todos'],['rolex','Rolex'],['patek','Patek Philippe'],['cartier','Cartier']];
+let ESTILOS = [['todos','Todos'],['rolex','Rolex'],['patek','Patek Philippe'],['cartier','Cartier']];
 
 /* ===================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const PROD = Object.fromEntries(PRODUCTOS.map(p=>[p.id,p]));
-const DEST = PRODUCTOS.filter(p=>p.destacado).length ? PRODUCTOS.filter(p=>p.destacado) : PRODUCTOS.slice(0,5);
+let PROD = Object.fromEntries(PRODUCTOS.map(p=>[p.id,p]));
+let DEST = PRODUCTOS.filter(p=>p.destacado).length ? PRODUCTOS.filter(p=>p.destacado) : PRODUCTOS.slice(0,5);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dinero = v => v==null ? 'Consultar' : TIENDA.moneda + Number(v).toLocaleString('es-VE');
@@ -753,7 +754,7 @@ function pintarFicha(p){
 const CLAVE='relojes_pedido';
 let pedido = (()=>{ try{ return (JSON.parse(localStorage.getItem(CLAVE))||[]).filter(i=>PROD[i.id] && i.c>0 && i.c<100); }catch{ return []; } })();
 function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(pedido)); const n=pedido.reduce((a,i)=>a+i.c,0); $('#cuenta').textContent = n||''; }
-function agregar(id, origen){ volar(origen===true ? $$('#pista .diapo img')[vi] : fotoDe(origen)); const it=pedido.find(i=>i.id===id); it? it.c++ : pedido.push({id,c:1}); guardar(); if(abierta===$('#cajon')) pintarPedido(); toast(`${PROD[id].n} agregado`); }
+function agregar(id, origen){ if(PROD[id]?.agotado){ toast('Agotado · pregúntanos por WhatsApp'); return; } volar(origen===true ? $$('#pista .diapo img')[vi] : fotoDe(origen)); const it=pedido.find(i=>i.id===id); it? it.c++ : pedido.push({id,c:1}); guardar(); if(abierta===$('#cajon')) pintarPedido(); toast(`${PROD[id].n} agregado`); }
 function totalTexto(){
   const sin = pedido.filter(i=>PROD[i.id].precio==null).length;
   const suma = pedido.reduce((a,i)=>a+(PROD[i.id].precio||0)*i.c,0);
@@ -1197,8 +1198,37 @@ let introLista = Promise.resolve();
   addEventListener('keydown', e=>{ if(e.key==='Escape'||e.key==='Enter'||e.key===' ') salir(); }, {once:true});
 })();
 
+/* ============ inventario desde Firebase (lo edita el panel) ============
+   catalogo/productos -> { json: "[...]" }   ·   fotos/{id} -> { data: "data:image/..." }
+   Si Firebase no responde, se usa el inventario de arriba. */
+const marcaSlug = t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'otros';
+async function cargarRemoto(){
+  const fb = window.DANGA_FB; if(!fb || !fb.projectId || !fb.apiKey) return;
+  const base = `https://firestore.googleapis.com/v1/projects/${fb.projectId}/databases/(default)/documents`;
+  const conTiempo = (u,ms)=>Promise.race([fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }), new Promise((_,x)=>setTimeout(()=>x(new Error('tiempo')),ms))]);
+  try{
+    const d = await conTiempo(`${base}/catalogo/productos?key=${fb.apiKey}`, 3500);
+    let lista = JSON.parse(d.fields.json.stringValue);
+    if(!Array.isArray(lista) || !lista.length) return;
+    lista = lista.filter(p=>p && p.id && p.n && p.visible!==false).sort((a,b)=>(a.orden||0)-(b.orden||0));
+    // fotos subidas desde el panel
+    await Promise.all(lista.filter(p=>String(p.img).startsWith('fs:')).map(async p=>{
+      const id = String(p.img).slice(3).split('?')[0];
+      try{ const f = await conTiempo(`${base}/fotos/${encodeURIComponent(id)}?key=${fb.apiKey}`, 5000); p.img = f.fields.data.stringValue; }catch(e){ p.img = ''; }
+    }));
+    lista = lista.filter(p=>p.img);
+    if(!lista.length) return;
+    const marcas = [];
+    lista.forEach(p=>{ p.marca = p.marca || 'Otros'; p.estilo = marcaSlug(p.marca); if(!marcas.some(m=>m[0]===p.estilo)) marcas.push([p.estilo, p.marca]); p.ref = p.ref || ''; p.precio = p.precio ?? null; if(p.agotado) p.sello = 'Agotado'; });
+    PRODUCTOS = lista; ESTILOS = [['todos','Todos'], ...marcas];
+    PROD = Object.fromEntries(PRODUCTOS.map(p=>[p.id,p]));
+    DEST = PRODUCTOS.filter(p=>p.destacado).length ? PRODUCTOS.filter(p=>p.destacado) : PRODUCTOS.slice(0,5);
+    pedido = pedido.filter(i=>PROD[i.id]);
+  }catch(e){ console.warn('Inventario local (Firebase no respondió):', e.message); }
+}
+
 /* ---------- arranque ---------- */
-(function init(){
+cargarRemoto().finally(function init(){
   const nombre = TIENDA.nombre || 'Tu Marca';
   document.title = nombre + ' · Relojes';
   $('#tituloTienda').textContent = nombre; $('#nombreCab').textContent = nombre; $('#nombrePie').textContent = nombre;
@@ -1230,7 +1260,7 @@ let introLista = Promise.resolve();
   primera ? primera.decode().then(listo, listo) : listo();
   setTimeout(listo, 1200);
   const m = location.hash.match(/^#reloj\/(.+)$/); if(m) abrir(m[1]);
-})();
+});
 </script>
 </body>
 </html>

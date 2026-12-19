@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Danga Merch</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<script src="../firebase-config.js"></script>
+<style>
+:root{--fondo:#0a0a0a;--panel:#141414;--panel2:#1c1c1c;--linea:rgba(255,255,255,.1);--txt:#f5f5f5;--gris:#a3a3a3;--rojo:#f08a8a;--verde:#8fd3a8;--suave:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--fondo);color:var(--txt);font-family:Manrope,system-ui,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+input,select,textarea{background:var(--panel2);border:1px solid var(--linea);border-radius:12px;padding:0 12px;height:44px;width:100%;font-size:16px}
+textarea{height:90px;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.oculto{display:none!important}
+.btn{height:44px;padding:0 18px;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s var(--suave),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.principal{background:#fff;color:#0a0a0a}
+.btn.linea{border:1px solid var(--linea)}
+.btn.peligro{color:var(--rojo);border:1px solid rgba(240,138,138,.4)}
+.btn svg{width:18px;height:18px}
+
+/* pantalla de aviso (sin conexión / falta conectar) */
+#aviso0{min-height:100svh;display:grid;place-items:center;padding:24px}
+#aviso0 .caja{width:min(420px,100%);display:grid;gap:14px;justify-items:center;text-align:center}
+#aviso0 img{width:84px}
+#aviso0 h1{font-family:'Bodoni Moda',serif;font-weight:900;font-size:28px;letter-spacing:.02em;text-transform:uppercase}
+#aviso0 p{color:var(--gris);line-height:1.5}
+
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea);padding:10px 14px;display:grid;gap:10px}
+.fila{display:flex;align-items:center;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.marca img{width:34px}
+.marca b{font-family:'Bodoni Moda',serif;font-weight:900;font-size:19px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.marca small{display:block;font-family:Manrope;font-weight:600;font-size:10px;color:var(--gris);letter-spacing:.24em;margin-top:3px}
+.resumen{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.resumen span{flex:none;font-size:12px;color:var(--gris);background:var(--panel);border:1px solid var(--linea);border-radius:999px;padding:5px 10px}
+.resumen b{color:var(--txt)}
+.filtros{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--linea);background:var(--panel);font-size:13px}
+.chip.on{background:#fff;color:#0a0a0a;border-color:#fff}
+main{padding:12px 14px 120px;max-width:900px;margin:0 auto}
+.lista{display:grid;gap:10px}
+.prod{display:grid;grid-template-columns:72px 1fr;gap:12px;background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:10px;transition:opacity .2s}
+.prod.apagado{opacity:.5}
+.prod .foto{width:72px;height:96px;border-radius:12px;background:#0a0a0a center/contain no-repeat}
+.prod .nom{font-weight:700;line-height:1.2}
+.prod .mk{font-size:11px;letter-spacing:.2em;color:var(--gris);text-transform:uppercase}
+.prod .ref{font-size:12px;color:var(--gris);margin-top:2px}
+.prod .controles{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px;max-width:220px}
+.campo label{display:block;font-size:11px;color:var(--gris);margin-bottom:3px;letter-spacing:.05em}
+.precio{position:relative}
+.precio::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gris)}
+.precio input{padding-left:24px}
+.acc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;align-items:center;grid-column:1/-1}
+.interruptor{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gris);cursor:pointer}
+.interruptor input{display:none}
+.interruptor i{width:42px;height:26px;border-radius:13px;background:#333;position:relative;transition:background .2s;flex:none}
+.interruptor i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s var(--suave)}
+.interruptor input:checked+i{background:var(--verde)}
+.interruptor.rojo input:checked+i{background:var(--rojo)}
+.interruptor input:checked+i::after{transform:translateX(16px)}
+.editar{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--linea);font-size:13px;margin-left:auto}
+.estado{font-size:11px;color:var(--gris);min-height:14px;margin-top:4px}
+.estado.ok{color:var(--verde)} .estado.mal{color:var(--rojo)}
+.vacio{text-align:center;color:var(--gris);padding:40px}
+.mas-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+
+.velo{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92svh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;border-top:1px solid var(--linea);padding:18px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1);max-width:700px;margin:0 auto}
+.hoja.on{transform:none}
+.hoja h2{font-family:'Bodoni Moda',serif;font-weight:900;font-size:26px;margin-bottom:14px}
+.hoja .grid{display:grid;gap:12px}
+.hoja .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subir{display:grid;place-items:center;gap:6px;min-height:150px;border:1.5px dashed var(--linea);border-radius:16px;color:var(--gris);text-align:center;padding:12px;cursor:pointer;background:#0a0a0a center/contain no-repeat}
+.subir.con{color:transparent;min-height:240px}
+.nota{font-size:12px;color:var(--gris);line-height:1.45}
+.check{display:flex;gap:10px;align-items:center;font-size:14px}
+.check input{width:20px;height:20px;flex:none;accent-color:#fff}
+.hoja .botones{display:flex;gap:10px;margin-top:6px}
+.hoja .botones .btn{flex:1}
+.error{color:var(--rojo);min-height:18px;font-size:14px}
+.aviso{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;background:#fff;color:#0a0a0a;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .25s var(--suave),opacity .2s;pointer-events:none;white-space:nowrap}
+.aviso.on{transform:translate(-50%,0);opacity:1}
+.cargando{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.65);display:grid;place-items:center;text-align:center}
+.cargando i{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:g .8s linear infinite;display:block;margin:0 auto 10px}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (min-width:700px){ .prod{grid-template-columns:90px 1fr auto;align-items:center} .prod .foto{width:90px;height:120px} .prod .controles{margin-top:0} .prod .acc{grid-column:auto;margin-top:0;flex-direction:column;align-items:flex-end} .editar{margin-left:0} }
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<section id="aviso0" class="oculto"><div class="caja" id="aviso0caja"></div></section>
+
+<section id="app" class="oculto">
+  <header>
+    <div class="fila">
+      <div class="marca"><img src="../logo.svg" alt=""><b>Danga Merch<small>PANEL</small></b></div>
+      <a class="btn linea" href="../" target="_blank" rel="noopener">Ver catálogo</a>
+    </div>
+    <input id="buscar" type="search" placeholder="Buscar por nombre o marca…" autocomplete="off">
+    <div class="filtros" id="filtros"></div>
+    <div class="resumen" id="resumen"></div>
+  </header>
+  <main><div class="lista" id="lista"></div></main>
+  <button class="btn principal mas-btn" id="nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo reloj</button>
+</section>
+
+<div class="velo" id="velo"></div>
+<form class="hoja" id="hoja" autocomplete="off">
+  <h2 id="hTitulo">Nuevo reloj</h2>
+  <div class="grid">
+    <label class="subir" id="subir"><input type="file" id="archivo" accept="image/*" hidden><span id="subirTxt">Toca para tomar o elegir la foto</span></label>
+    <p class="nota">Si la foto viene sin fondo (PNG recortado), el reloj flota como los demás. Si trae fondo, se muestra tal cual.</p>
+    <div class="campo"><label>Nombre *</label><input id="fN" required maxlength="80" placeholder="Ej: Rolex Submariner"></div>
+    <div class="dos">
+      <div class="campo"><label>Marca (filtro del catálogo)</label><input id="fMarca" maxlength="40" list="marcas" placeholder="Ej: Rolex"><datalist id="marcas"></datalist></div>
+      <div class="campo"><label>Precio ($)</label><div class="precio"><input id="fPrecio" inputmode="decimal" placeholder="Vacío = Consultar"></div></div>
+    </div>
+    <div class="campo"><label>Detalle corto</label><input id="fRef" maxlength="80" placeholder="Ej: Acero · Esfera negra"></div>
+    <div class="dos">
+      <div class="campo"><label>Caja (mm)</label><input id="fMm" inputmode="decimal" maxlength="8" placeholder="Ej: 41"></div>
+      <div class="campo"><label>Movimiento</label><input id="fMov" maxlength="40" placeholder="Ej: Automático"></div>
+    </div>
+    <div class="dos">
+      <div class="campo"><label>Resistencia al agua</label><input id="fAgua" maxlength="20" placeholder="Ej: 100 m"></div>
+      <div class="campo"><label>Material</label><input id="fMat" maxlength="40" placeholder="Ej: Acero"></div>
+    </div>
+    <div class="campo"><label>Descripción</label><textarea id="fDesc" maxlength="400" placeholder="Lo que verá el cliente en la ficha"></textarea></div>
+    <div class="campo"><label>Etiqueta</label><select id="fSello"><option value="">Ninguna</option><option value="Nuevo">Nuevo</option><option value="Más pedido">Más pedido</option></select></div>
+    <label class="check"><input type="checkbox" id="fDest"> Mostrar en la portada (vitrina de arriba)</label>
+    <div class="error" id="errHoja"></div>
+    <div class="botones"><button type="button" class="btn linea" id="cancelar">Cancelar</button><button type="submit" class="btn principal">Guardar</button></div>
+    <button type="button" class="btn peligro oculto" id="borrar">Borrar reloj</button>
+  </div>
+</form>
+<div class="aviso" id="aviso"></div>
+<div class="cargando oculto" id="cargando"><div><i></i><span id="cargandoTxt">Guardando…</span></div></div>
+
+<script type="module">
+/* ===== Datos en Firebase (configuración en ../firebase-config.js) =====
+   catalogo/productos -> { json: "[...]" }   todos los relojes en un solo documento (1 lectura por visita)
+   fotos/{id}         -> { data: "data:image/..." }   fotos que sube el panel
+   Panel SIN clave (igual que La Tribu): cualquiera con el link puede editar. */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const FB = window.DANGA_FB;
+if(!FB || !FB.projectId){
+  $('#aviso0').classList.remove('oculto');
+  $('#aviso0caja').innerHTML = `<img src="../logo.svg" alt=""><h1>Falta conectar Firebase</h1>
+    <p>El panel ya está listo, pero todavía no tiene dónde guardar.<br>Cuando se cree el proyecto de Firebase de Danga Merch y se pegue su configuración en <b>firebase-config.js</b>, aquí aparecerán los relojes para editarlos.</p>`;
+  await new Promise(()=>{});   // sin Firebase: el panel se queda en este aviso
+}
+const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js');
+const { getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js');
+const db = getFirestore(initializeApp(FB));
+const REF = doc(db,'catalogo','productos');
+const FS = {};
+
+let prods=[], filtro='Todos', editando=null, foto=null;
+const fsId = img=>String(img).slice(3).split('?')[0];
+const fotoSrc = p=> String(p.img||'').startsWith('fs:') ? (FS[fsId(p.img)]||'') : '../'+p.img;
+let avisoT; function aviso(t){ const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(avisoT); avisoT=setTimeout(()=>a.classList.remove('on'),1800); }
+const mensaje = e=>{ const c=e&&e.code||''; return c.includes('permission-denied')?'Sin permiso para guardar (revisa las reglas de Firebase)'
+  : c.includes('unavailable')||c.includes('network')?'Sin conexión. Revisa el internet.' : (e&&e.message)||'Error'; };
+
+function num(v){ if(v===''||v==null) return null; const x=Number(String(v).replace(',','.')); if(!isFinite(x)||x<0) throw new Error('Número inválido'); return Math.round(x*100)/100; }
+function limpiar(campo,v){
+  if(campo==='precio' || campo==='mm') return num(v);
+  if(['visible','destacado','agotado'].includes(campo)) return !!v;
+  if(['sello','desc','ref','mov','agua','mat'].includes(campo)) return String(v||'').trim().slice(0,400)||null;
+  return String(v||'').trim().slice(0,80);
+}
+async function modificar(fn){
+  let r;
+  await runTransaction(db, async tx=>{
+    const s=await tx.get(REF); const lista=s.exists()?JSON.parse(s.data().json):[];
+    r=fn(lista);
+    tx.set(REF,{json:JSON.stringify(lista),actualizado:serverTimestamp()});
+  });
+  return r;
+}
+async function cargarFotos(lista){
+  const ids=[...new Set(lista.filter(p=>String(p.img).startsWith('fs:')).map(p=>fsId(p.img)))].filter(i=>!FS[i]);
+  await Promise.all(ids.map(async i=>{ const d=await getDoc(doc(db,'fotos',i)); if(d.exists()) FS[i]=d.data().data; }));
+}
+/* la foto se sube tal cual, solo se achica (máx. 1000 px) para que quepa en Firestore */
+async function prepararFoto(file){
+  const url=URL.createObjectURL(file); const im=new Image(); await new Promise((r,x)=>{im.onload=r; im.onerror=x; im.src=url;});
+  let lado=1000, res;
+  while(true){
+    const k=Math.min(1,lado/Math.max(im.width,im.height)), c=document.createElement('canvas');
+    c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+    const x=c.getContext('2d'); x.drawImage(im,0,0,c.width,c.height);
+    const px=x.getImageData(0,0,c.width,c.height).data; let t=0; for(let i=3;i<px.length;i+=16) if(px[i]<200) t++;
+    const conAlfa = t/(px.length/16) > .02;
+    let d=c.toDataURL('image/webp',.84);
+    if(!d.startsWith('data:image/webp')) d = conAlfa ? c.toDataURL('image/png') : c.toDataURL('image/jpeg',.86);
+    res={data:d, conAlfa};
+    if(d.length<850000 || lado<=500) break;
+    lado-=150;
+  }
+  URL.revokeObjectURL(url); return res;
+}
+const slug=t=>(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40))||'reloj';
+
+entrar();
+async function entrar(){
+  try{ const s=await getDoc(REF); prods=s.exists()?JSON.parse(s.data().json):[]; prods.sort((a,b)=>(a.orden||0)-(b.orden||0)); await cargarFotos(prods); }
+  catch(e){ $('#aviso0').classList.remove('oculto'); $('#aviso0caja').innerHTML=`<img src="../logo.svg" alt=""><h1>Sin conexión</h1><p>${esc(mensaje(e))}</p><button class="btn principal" onclick="location.reload()">Reintentar</button>`; return; }
+  $('#app').classList.remove('oculto');
+  pintar();
+}
+const marcas = ()=>[...new Set(prods.map(p=>p.marca).filter(Boolean))].sort();
+function grupos(){ return ['Todos', ...marcas(), 'Portada', 'Ocultos', 'Agotados', 'Sin precio']; }
+function pasa(p, f=filtro){
+  const q=$('#buscar').value.trim().toLowerCase();
+  if(q && !(p.n+' '+(p.marca||'')+' '+(p.ref||'')).toLowerCase().includes(q)) return false;
+  if(f==='Todos') return true;
+  if(f==='Portada') return !!p.destacado;
+  if(f==='Ocultos') return p.visible===false;
+  if(f==='Agotados') return !!p.agotado;
+  if(f==='Sin precio') return p.precio==null;
+  return p.marca===f;
+}
+function pintar(){
+  $('#marcas').innerHTML = marcas().map(m=>`<option value="${esc(m)}">`).join('');
+  $('#filtros').innerHTML = grupos().map(g=>`<button class="chip ${g===filtro?'on':''}" data-f="${esc(g)}">${esc(g)} · ${prods.filter(p=>pasa(p,g)).length}</button>`).join('');
+  resumen();
+  const lista=prods.filter(p=>pasa(p));
+  $('#lista').innerHTML = lista.length ? lista.map(fila).join('') : '<p class="vacio">No hay relojes con ese filtro.</p>';
+}
+function resumen(){
+  const vis=prods.filter(p=>p.visible!==false).length;
+  $('#resumen').innerHTML=`<span><b>${prods.length}</b> relojes</span><span><b>${vis}</b> visibles</span><span><b>${prods.filter(p=>p.destacado).length}</b> en portada</span><span><b>${prods.filter(p=>p.precio!=null).length}</b> con precio</span><span><b>${prods.filter(p=>p.agotado).length}</b> agotados</span>`;
+}
+const sw=(campo,on,txt,rojo)=>`<label class="interruptor ${rojo?'rojo':''}"><input type="checkbox" data-campo="${campo}" ${on?'checked':''}><i></i><span>${txt}</span></label>`;
+function fila(p){
+  return `<article class="prod ${p.visible===false?'apagado':''}" data-id="${esc(p.id)}">
+    <div class="foto" style="background-image:url('${fotoSrc(p)}')"></div>
+    <div>
+      <div class="mk">${esc(p.marca||'')}</div><div class="nom">${esc(p.n)}</div><div class="ref">${esc(p.ref||'')}</div>
+      <div class="controles"><div class="campo"><label>Precio</label><div class="precio"><input data-campo="precio" inputmode="decimal" value="${p.precio??''}" placeholder="Consultar"></div></div></div>
+      <div class="estado" data-estado></div>
+    </div>
+    <div class="acc">
+      ${sw('visible', p.visible!==false, 'Visible')}
+      ${sw('destacado', !!p.destacado, 'Portada')}
+      ${sw('agotado', !!p.agotado, 'Agotado', true)}
+      <button class="editar" data-editar>Editar</button>
+    </div>
+  </article>`;
+}
+const tiempos={};
+async function guardarCampo(id,campo,valor,art){
+  const est=art&&art.querySelector('[data-estado]'); if(est){ est.className='estado'; est.textContent='Guardando…'; }
+  try{
+    const v=limpiar(campo,valor);
+    const p=await modificar(lista=>{ const x=lista.find(q=>q.id===id); if(!x) throw new Error('Ese reloj ya no existe'); x[campo]=v; return x; });
+    Object.assign(prods.find(x=>x.id===id),p);
+    if(est){ est.className='estado ok'; est.textContent='Guardado ✓'; setTimeout(()=>{ if(est.textContent==='Guardado ✓') est.textContent=''; },1500); }
+    if(campo==='visible') art.classList.toggle('apagado',!p.visible);
+    resumen();
+  }catch(e){ if(est){ est.className='estado mal'; est.textContent=mensaje(e); } }
+}
+$('#lista').addEventListener('input',e=>{
+  const inp=e.target.closest('input[data-campo]'); if(!inp||inp.type==='checkbox') return;
+  const art=inp.closest('.prod'), id=art.dataset.id, campo=inp.dataset.campo;
+  clearTimeout(tiempos[id+campo]); tiempos[id+campo]=setTimeout(()=>guardarCampo(id,campo,inp.value.trim(),art),700);
+});
+$('#lista').addEventListener('change',e=>{
+  const inp=e.target.closest('input[type="checkbox"][data-campo]'); if(!inp) return;
+  const art=inp.closest('.prod'); guardarCampo(art.dataset.id,inp.dataset.campo,inp.checked,art);
+});
+$('#lista').addEventListener('click',e=>{ if(e.target.closest('[data-editar]')) abrirHoja(prods.find(p=>p.id===e.target.closest('.prod').dataset.id)); });
+$('#filtros').addEventListener('click',e=>{ const c=e.target.closest('[data-f]'); if(c){ filtro=c.dataset.f; pintar(); } });
+$('#buscar').addEventListener('input',()=>pintar());
+
+const CAMPOS={n:'#fN',marca:'#fMarca',precio:'#fPrecio',ref:'#fRef',mm:'#fMm',mov:'#fMov',agua:'#fAgua',mat:'#fMat',desc:'#fDesc',sello:'#fSello'};
+function abrirHoja(p){
+  editando=p||null; foto=null;
+  $('#hTitulo').textContent=p?'Editar reloj':'Nuevo reloj';
+  for(const [k,sel] of Object.entries(CAMPOS)) $(sel).value = p?.[k] ?? '';
+  $('#fMov').value = p?.mov ?? (p?'':'Automático');
+  $('#fDest').checked = p ? !!p.destacado : true;
+  const s=$('#subir'); s.classList.toggle('con',!!p); s.style.backgroundImage=p?`url('${fotoSrc(p)}')`:''; $('#subirTxt').textContent=p?'Toca para cambiar la foto':'Toca para tomar o elegir la foto';
+  $('#borrar').classList.toggle('oculto',!p); $('#errHoja').textContent='';
+  $('#hoja').classList.add('on'); $('#velo').classList.add('on');
+}
+function cerrarHoja(){ $('#hoja').classList.remove('on'); $('#velo').classList.remove('on'); }
+$('#nuevo').addEventListener('click',()=>abrirHoja(null));
+$('#cancelar').addEventListener('click',cerrarHoja); $('#velo').addEventListener('click',cerrarHoja);
+$('#archivo').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ foto=await prepararFoto(f); const s=$('#subir'); s.classList.add('con'); s.style.backgroundImage=`url(${foto.data})`; }
+  catch(er){ $('#errHoja').textContent='No se pudo leer esa foto'; }
+});
+$('#hoja').addEventListener('submit',async e=>{
+  e.preventDefault(); $('#errHoja').textContent='';
+  if(!editando && !foto){ $('#errHoja').textContent='Falta la foto'; return; }
+  $('#cargando').classList.remove('oculto');
+  try{
+    const c={}; for(const [k,sel] of Object.entries(CAMPOS)) c[k]=limpiar(k,$(sel).value);
+    c.destacado=$('#fDest').checked;
+    if(!c.n) throw new Error('Ponle un nombre');
+    c.marca = c.marca || 'Otros';
+    if(editando){
+      const id=editando.id;
+      if(foto){ await setDoc(doc(db,'fotos',id),{data:foto.data}); FS[id]=foto.data; c.img=`fs:${id}?v=${Date.now()}`; c.tipo=foto.conAlfa?'recorte':'subida'; }
+      const p=await modificar(lista=>{ const x=lista.find(q=>q.id===id); if(!x) throw new Error('Ese reloj ya no existe'); Object.assign(x,c); return x; });
+      Object.assign(editando,p);
+    }else{
+      const base=slug(c.n), ids=new Set(prods.map(p=>p.id)); let id=base,k=2; while(ids.has(id)) id=`${base}-${k++}`;
+      await setDoc(doc(db,'fotos',id),{data:foto.data}); FS[id]=foto.data;
+      const p={id,...c,img:`fs:${id}`,tipo:foto.conAlfa?'recorte':'subida',visible:true,agotado:false};
+      await modificar(lista=>{ p.orden=Math.min(0,...lista.map(q=>q.orden||0))-1; lista.push(p); });
+      prods.unshift(p);
+    }
+    cerrarHoja(); pintar(); aviso(editando?'Cambios guardados':'Reloj agregado al catálogo');
+  }catch(er){ $('#errHoja').textContent=mensaje(er); }
+  $('#cargando').classList.add('oculto');
+});
+$('#borrar').addEventListener('click',async()=>{
+  if(!editando||!confirm(`¿Borrar "${editando.n}" del catálogo? Si solo quieres esconderlo, usa el interruptor "Visible".`)) return;
+  try{
+    const id=editando.id;
+    await modificar(lista=>{ const i=lista.findIndex(q=>q.id===id); if(i>=0) lista.splice(i,1); });
+    if(String(editando.img).startsWith('fs:')) await deleteDoc(doc(db,'fotos',id)).catch(()=>{});
+    prods=prods.filter(p=>p!==editando); cerrarHoja(); pintar(); aviso('Reloj borrado');
+  }catch(er){ $('#errHoja').textContent=mensaje(er); }
+});
+</script>
+</body>
+</html>
