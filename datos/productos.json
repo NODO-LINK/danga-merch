@@ -1,7 +1,7 @@
 [
  {
   "id": "poedagar-buceo-blanco",
-  "img": "img/poedagar-buceo-blanco.webp",
+  "img": "img/poedagar-buceo-blanco-foto.webp",
   "n": "Poedagar Buceo",
   "marca": "Poedagar",
   "ref": "Acero · Esfera blanca",
@@ -171,7 +171,7 @@
  },
  {
   "id": "poedagar-dama-negro",
-  "img": "img/poedagar-dama-negro.webp",
+  "img": "img/poedagar-dama-negro-foto.webp",
   "n": "Poedagar Dama",
   "marca": "Poedagar",
   "ref": "Acero · Esfera negra",
@@ -188,7 +188,7 @@
  },
  {
   "id": "poedagar-dama-rosado",
-  "img": "img/poedagar-dama-rosado.webp",
+  "img": "img/poedagar-dama-rosado-foto.webp",
   "n": "Poedagar Dama",
   "marca": "Poedagar",
   "ref": "Acero · Esfera rosada",
@@ -205,7 +205,7 @@
  },
  {
   "id": "nibosi-1985-dorado",
-  "img": "img/nibosi-1985-dorado.webp",
+  "img": "img/nibosi-1985-dorado-foto.webp",
   "n": "Nibosi 1985",
   "marca": "Nibosi",
   "ref": "Dorado · Esfera dorada",
@@ -239,7 +239,7 @@
  },
  {
   "id": "binbond-cojin-azul",
-  "img": "img/binbond-cojin-azul.webp",
+  "img": "img/binbond-cojin-azul-foto.webp",
   "n": "Binbond Fase Lunar",
   "marca": "Binbond",
   "ref": "Negro · Esfera azul",
