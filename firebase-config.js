@@ -1,4 +1,9 @@
-/* Firebase de Danga Merch (lo usan el catálogo y el panel).
-   PENDIENTE: pegar aquí la configuración del proyecto de Firebase de la tienda. Mientras sea null,
-   el catálogo usa el inventario escrito en index.html y el panel muestra cómo conectarlo. */
-window.DANGA_FB = null;
+/* Firebase de Danga Merch (lo usan el catálogo y el panel). */
+window.DANGA_FB = {
+  apiKey: "AIzaSyChyMmInH8ngtWnRQBkymXm8XBxBuB77jo",
+  authDomain: "dangamerch.firebaseapp.com",
+  projectId: "dangamerch",
+  storageBucket: "dangamerch.firebasestorage.app",
+  messagingSenderId: "334224174268",
+  appId: "1:334224174268:web:49449574716679a5d6b4b9"
+};
